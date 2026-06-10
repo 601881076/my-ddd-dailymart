@@ -10,6 +10,7 @@
     <name>dailymart</name>
     <url>http://maven.apache.org</url>
     <modules>
+        <module>dailymart-dependencies</module>
         <module>dailymart-gateway</module>
         <module>dailymart-car-service</module>
         <module>dailymart-customer-service</module>
@@ -43,6 +44,14 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- DailyMart common dependency versions -->
+            <dependency>
+                <groupId>com.yitan</groupId>
+                <artifactId>dailymart-dependencies</artifactId>
+                <version>${revision}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
 
             <!-- Spring Cloud -->
             <dependency>

@@ -1,0 +1,27 @@
+# Maven
+target/
+*.class
+
+# Build logs
+*.log
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Maven release / flatten generated files
+release.properties
+dependency-reduced-pom.xml
+**/.flattened-pom.xml
