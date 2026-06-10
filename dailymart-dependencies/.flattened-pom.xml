@@ -1,0 +1,157 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.yitan</groupId>
+    <artifactId>dailymart-dependencies</artifactId>
+    <version>2026.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>dailymart-dependencies</name>
+
+    <description>BOM文件</description>
+
+    <properties>
+        <revision>2026.1.0-SNAPSHOT</revision>
+
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven-flatten.version>1.7.3</maven-flatten.version>
+
+        <springdoc.version>2.2.0</springdoc.version>
+        <knife4j.version>4.3.0</knife4j.version>
+        <redisson-spring-boot-starter.version>3.23.4</redisson-spring-boot-starter.version>
+        <mybatis-plus-boot-starter.version>3.5.7</mybatis-plus-boot-starter.version>
+        <springdoc.version>2.2.0</springdoc.version>
+        <knife4j.version>4.3.0</knife4j.version>
+        <jmh.version>1.36</jmh.version>
+        <guava.version>32.1.2-jre</guava.version>
+        <amazonaws.version>1.12.558</amazonaws.version>
+        <mariadb.version>3.2.0</mariadb.version>
+        <mapstruct.version>1.4.2.Final</mapstruct.version>
+        <hutool.version>5.8.25</hutool.version>
+        <disruptor.version>3.4.4</disruptor.version>
+        <jbcrypt.version>0.4</jbcrypt.version>
+        <nimbus-jose-jwt.version>9.31</nimbus-jose-jwt.version>
+        <apm-toolkit-trace.version>8.14.0</apm-toolkit-trace.version>
+        <rocketmq.version>2.2.3</rocketmq.version>
+        <orika.version>1.5.4</orika.version>
+        <sharding-sphere.version>5.2.1</sharding-sphere.version>
+        <alipay-sdk-java.version>4.34.0.ALL</alipay-sdk-java.version>
+        <mybaits-srping.version>3.0.3</mybaits-srping.version>
+        <apache-commons.version>3.18.0</apache-commons.version>
+        <apache-commons-collections4.version>4.5.0</apache-commons-collections4.version>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-common</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson-spring-boot-starter.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis-plus-boot-starter.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.mybatis</groupId>
+                <artifactId>mybatis-spring</artifactId>
+                <version>${mybaits-srping.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+
+            <!-- apache 工具类 开始-->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${apache-commons.version}</version>
+            </dependency>
+            <!-- Apache 集合工具类 -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${apache-commons-collections4.version}</version>
+            </dependency>
+            <!-- apache 工具类 结束-->
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${maven-flatten.version}</version>
+
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <!--
+                    插件提供了 flattenMode 参数，让你可以根据需要选择生成的 POM 文件的详细程度 。
+                        default：保留大多数常用信息。
+                        oss：适合开源项目，会保留开发者、SCM 等信息。
+                        resolveCiFriendliesOnly：只解析 CI 友好的版本属性（如 2026.1.0-SNAPSHOT），但保留其他所有构建信息。适合想让本地构建体验与发布产物保持一致的情况。
+                        minimum：只保留最核心的信息，生成的 POM 文件最小。
+                    -->
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <!-- 启用扁平化，生成 .flattened-pom.xml -->
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <!-- 确保执行 clean 时清理掉生成的文件 -->
+                    <execution>
+                        <id>flatten.clean</id>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

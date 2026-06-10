@@ -1,0 +1,32 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.yitan</groupId>
+        <artifactId>dailymart-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>dailymart-starter</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>dailymart-common-spring-boot-starter</module>
+    </modules>
+
+    <name>dailymart-starter</name>
+    <description>公共组件模块</description>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.yitan</groupId>
+                <artifactId>dailymart-dependencies</artifactId>
+                <version>${revision}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+</project>

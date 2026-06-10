@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.yitan</groupId>
+        <artifactId>dailymart-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>dailymart-customer-service</artifactId>
+    <packaging>pom</packaging>
+
+    <name>dailymart-customer-service</name>
+    <modules>
+        <module>dailymart-customer-application</module>
+        <module>dailymart-customer-domain</module>
+        <module>dailymart-customer-infrastructure</module>
+        <module>dailymart-customer-interface</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+</project>
