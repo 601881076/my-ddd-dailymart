@@ -8,6 +8,7 @@
     </parent>
 
     <artifactId>dailymart-customer-service</artifactId>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>dailymart-customer-service</name>

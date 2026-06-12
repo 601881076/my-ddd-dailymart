@@ -22,7 +22,6 @@
     </modules>
 
     <properties>
-        <!-- 全局模块版本 -->
         <revision>2026.1.0-SNAPSHOT</revision>
 
         <maven.compiler.source>17</maven.compiler.source>
