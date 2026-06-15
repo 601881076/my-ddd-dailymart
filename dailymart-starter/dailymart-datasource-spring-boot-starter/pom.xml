@@ -1,0 +1,28 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.yitan</groupId>
+        <artifactId>dailymart-starter</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>dailymart-datasource-spring-boot-starter</artifactId>
+    <description>底层数据库层配置</description>
+    <packaging>jar</packaging>
+
+    <name>dailymart-datasource-spring-boot-starter</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-common-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+    </dependencies>
+</project>

@@ -15,6 +15,7 @@
     <modules>
         <module>dailymart-common-spring-boot-starter</module>
         <module>dailymart-ddd-spring-boot-starter</module>
+        <module>dailymart-datasource-spring-boot-starter</module>
     </modules>
 
     <name>dailymart-starter</name>
