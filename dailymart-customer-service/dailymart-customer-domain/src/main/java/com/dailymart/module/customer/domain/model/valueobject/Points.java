@@ -15,5 +15,5 @@ import java.io.Serializable;
 public class Points implements Serializable {
 
     @Schema(description = "积分值")
-    private final Long points;
+    private final int value;
 }

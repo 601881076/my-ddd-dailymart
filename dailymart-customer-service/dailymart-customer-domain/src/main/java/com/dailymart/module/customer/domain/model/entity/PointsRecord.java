@@ -28,7 +28,7 @@ public class PointsRecord implements Entity<RecordId> {
     @Schema(description = "用户ID")
     private UserId userId;
 
-    @Schema(description = "积分")
+    @Schema(description = "本次记录的积分值")
     private Points points;
 
     @Schema(description = "积分描述")
