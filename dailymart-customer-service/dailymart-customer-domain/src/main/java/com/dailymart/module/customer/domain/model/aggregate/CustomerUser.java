@@ -7,6 +7,8 @@ import com.dailymart.module.customer.domain.model.dp.CustomerUserPhone;
 import com.dailymart.module.customer.domain.model.entity.DeliveryAddress;
 import com.dailymart.module.customer.domain.model.entity.PointsRecord;
 import com.dailymart.module.customer.domain.model.valueobject.Points;
+import com.dailymart.module.customer.domain.model.valueobject.UserId;
+import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
@@ -23,10 +25,10 @@ import java.util.List;
  **/
 @Data
 @Builder
-public class CustomerUser {
+public class CustomerUser implements Aggregate<UserId> {
 
     @Schema(description = "用户ID")
-    private Long customerId;
+    private UserId id;
 
     @Schema(description = "用户名称")
     private CustomerUserName userName;
