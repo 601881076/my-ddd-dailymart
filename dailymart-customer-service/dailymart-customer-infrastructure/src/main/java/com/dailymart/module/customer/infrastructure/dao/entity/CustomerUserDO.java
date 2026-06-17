@@ -19,7 +19,6 @@ import lombok.Data;
 @TableName("customer_user")
 public class CustomerUserDO {
 
-
     @TableId(type = IdType.AUTO)
     @Schema(description = "用户ID")
     private Long customerId;

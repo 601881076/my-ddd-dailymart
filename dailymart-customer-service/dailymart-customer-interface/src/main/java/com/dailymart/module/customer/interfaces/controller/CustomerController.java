@@ -1,0 +1,33 @@
+package com.dailymart.module.customer.interfaces.controller;
+
+import com.dailymart.module.customer.application.dto.UserRegistrationDTO;
+import com.dailymart.module.customer.application.service.CustomerUserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * Description 接口层
+ * 用户管理
+ * Author
+ * Date 2026/6/17
+ * Version 1.0
+ **/
+@RestController
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+public class CustomerController {
+    private final CustomerUserService customerUserService;
+
+    /**
+     * 用户注册
+     *
+     * @param customerDTO 注册入参
+     * @return 用户注册信息
+     */
+    @PostMapping("/api/customer/register")
+    public UserRegistrationDTO register(@RequestBody UserRegistrationDTO customerDTO) {
+        return customerUserService.register(customerDTO);
+    }
+}

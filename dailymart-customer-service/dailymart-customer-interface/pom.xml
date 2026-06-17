@@ -19,10 +19,16 @@
 
     <dependencies>
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>3.8.1</version>
-            <scope>test</scope>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-customer-application</artifactId>
+            <version>${project.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-web-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
     </dependencies>
 </project>
