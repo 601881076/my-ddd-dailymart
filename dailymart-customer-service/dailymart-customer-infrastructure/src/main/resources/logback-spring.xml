@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logback配置文件，用于配置日志输出 -->
+<!-- scan: 当设置为true时，配置文件如果发生改变，将会被重新加载 -->
+<!-- scanPeriod: 设置监测配置文件是否有修改的时间间隔，默认单位是毫秒，这里设置为60秒 -->
+<!-- debug: 当此属性设置为true时，将打印出logback内部日志信息，实时查看logback运行状态 -->
+<configuration scan="true" scanPeriod="60 seconds" debug="false">
+	<!-- 定义日志文件的存储地址 -->
+	<property name="log.path" value="logs/" />
+	<!-- 定义日志输出格式 -->
+	<!-- %d{HH:mm:ss.SSS}: 日期和时间 -->
+	<!-- %thread: 输出日志的线程名 -->
+	<!-- %-5level: 日志级别，-5表示左对齐并且最小宽度为5 -->
+	<!-- %logger{20}: 日志输出者的名字，{20}表示最长20个字符 -->
+	<!-- %method: 输出日志的方法名 -->
+	<!-- %line: 行号 -->
+	<!-- %msg: 日志消息 -->
+	<!-- %n: 换行符 -->
+	<property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{TRACE_ID}] %-5level %logger{20} - [%method,%line] - %msg%n" />
+
+	<!-- 控制台日志输出配置 -->
+	<appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>${log.pattern}</pattern>
+		</encoder>
+	</appender>
+
+	<!-- 系统所有级别日志输出配置 -->
+	<appender name="file_all" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!-- 日志文件路径 -->
+		<file>${log.path}/all.log</file>
+		<!-- 循环政策：基于时间创建日志文件 -->
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- 日志文件名格式，按天滚动 -->
+			<fileNamePattern>${log.path}/all.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!-- 日志保留的最大历史记录，这里设置为60天 -->
+			<maxHistory>60</maxHistory>
+		</rollingPolicy>
+		<!-- 日志内容编码格式 -->
+		<encoder>
+			<pattern>${log.pattern}</pattern>
+		</encoder>
+		<!-- 日志级别过滤器，接收INFO及以上级别的日志 -->
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<!-- 设置最低过滤级别为INFO，会记录INFO、WARN、ERROR级别的日志 -->
+			<level>INFO</level>
+		</filter>
+	</appender>
+
+	<!-- 项目自身模块日志级别控制 -->
+	<logger name="com.dailymart" level="info" />
+	<!-- Spring框架日志级别控制，减少Spring框架本身的日志输出 -->
+	<logger name="org.springframework" level="warn" />
+
+	<!-- 控制台输出的日志级别和关联的appender -->
+	<root level="info">
+		<appender-ref ref="console" />
+	</root>
+
+	<!-- 文件输出的日志级别和关联的appender -->
+	<root level="info">
+		<appender-ref ref="file_all" />
+	</root>
+</configuration>

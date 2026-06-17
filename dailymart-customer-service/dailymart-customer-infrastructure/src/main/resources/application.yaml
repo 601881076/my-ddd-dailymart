@@ -1,0 +1,35 @@
+server:
+  port: 8081
+
+spring:
+  output:
+    ansi:
+      enabled: always # 输出彩色日志
+  application:
+    name: customer-service
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://rm-bp19m33p3ojxso21z1o.mysql.rds.aliyuncs.com:3306/my_test?useSSL=false&serverTimezone=UTC&characterEncoding=utf8"
+    username: tst_test_manager
+    password: TST_MANAGER@0609
+#  cloud:
+#    nacos:
+#      discovery:
+#        group: CLOUD-DDD
+#        server-addr: 10.7.204.95:30848
+
+
+springdoc:
+  apiDocs:
+    enabled: true
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+dailymart:
+  doc:
+    title: "DDD微服务商城"
+    description: "C端用户模块"
+    version: "V1.0"

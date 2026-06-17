@@ -45,7 +45,7 @@ public class CustomerUserService {
                 .userName(new CustomerUserName(userRegistrationDTO.getUserName()))
                 .phone(new CustomerUserPhone(userRegistrationDTO.getPhone()))
                 .email(new CustomerUserEmail(userRegistrationDTO.getEmail()))
-                .password(new CustomerUserPassword(userRegistrationDTO.getPassword()))
+                .password(CustomerUserPassword.fromPlainText(userRegistrationDTO.getPassword()))
                 .build();
 
         CustomerUser registerUser = customerUserRepository.save(customerUser);

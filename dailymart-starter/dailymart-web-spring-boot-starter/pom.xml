@@ -23,6 +23,12 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-common-spring-boot-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <!--解决 MAC M1 启动问题-->
         <dependency>
             <groupId>io.netty</groupId>
