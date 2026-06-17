@@ -18,6 +18,8 @@ public interface CustomerUserConverter {
 
 
     @Mappings({
+            @Mapping(target = "customerId", source = "customerUser.id.value"),
+            @Mapping(target = "userName", source = "customerUser.userName.userName"),
             @Mapping(target = "points", source = "customerUser.points.value"),
             @Mapping(target = "password", source = "customerUser.password.password"),
             @Mapping(target = "phone", source = "customerUser.phone.phone"),

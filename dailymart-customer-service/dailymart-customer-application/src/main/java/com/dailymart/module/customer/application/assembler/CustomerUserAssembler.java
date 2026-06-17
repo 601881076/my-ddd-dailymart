@@ -17,6 +17,7 @@ import org.mapstruct.Mappings;
 public interface CustomerUserAssembler {
 
     @Mappings({
+            @Mapping(target = "userName", source = "customerUser.userName.userName"),
             @Mapping(target = "password", ignore = true),
             @Mapping(target = "phone", source = "customerUser.phone.phone"),
             @Mapping(target = "email", source = "customerUser.email.email"),
