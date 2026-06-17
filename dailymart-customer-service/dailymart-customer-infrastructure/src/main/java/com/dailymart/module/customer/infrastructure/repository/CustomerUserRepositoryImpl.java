@@ -1,0 +1,84 @@
+package com.dailymart.module.customer.infrastructure.repository;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
+import com.dailymart.module.customer.domain.model.valueobject.UserId;
+import com.dailymart.module.customer.domain.repository.CustomerUserRepository;
+import com.dailymart.module.customer.infrastructure.converter.CustomerUserConverter;
+import com.dailymart.module.customer.infrastructure.dao.entity.CustomerUserDO;
+import com.dailymart.module.customer.infrastructure.dao.mapper.CustomerUserMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+/**
+ * Description
+ * 仓储实现层, 位于基础设施层
+ * Author
+ * Date 2026/6/17
+ * Version 1.0
+ **/
+@Repository
+@RequiredArgsConstructor(onConstructor_ = {@Autowired})
+@Slf4j
+public class CustomerUserRepositoryImpl implements CustomerUserRepository {
+    private final CustomerUserConverter customerUserConverter;
+    private final CustomerUserMapper customerMapper;
+    /**
+     * 保存一个Aggregate
+     * 保存后自动重置追踪条件
+     */
+    @Override
+    public CustomerUser save(CustomerUser customerUser) {
+        CustomerUserDO customerUserDO = customerUserConverter.domainToDO(customerUser);
+
+        int insert = customerMapper.insert(customerUserDO);
+        if (insert < 1) {
+            throw new RuntimeException("用户插入异常");
+        }
+
+        customerUser.setId(new UserId(customerUserDO.getCustomerId()));
+        return customerUser;
+    }
+
+    /**
+     * 根据条件查询记录条数。
+     *
+     * @param email    用户邮箱
+     * @param userName 用户名称
+     * @param phone    用户手机号
+     * @return 用户信息
+     */
+    @Override
+    public Long countByUserNameOrEmailOrTelephone(String userName, String email, String phone) {
+        QueryWrapper<CustomerUserDO> queryWrapper = new QueryWrapper<>();
+        queryWrapper.or().eq("user_name", userName)
+                .or().eq("email", email)
+                .or().eq("phone", phone);
+
+        return customerMapper.selectCount(queryWrapper);
+    }
+
+    @Override
+    public CustomerUser findBasicInfoByPhone(String phone) {
+        return null;
+    }
+
+    @Override
+    public CustomerUser findBasicInfoByUserName(String username) {
+        return null;
+    }
+
+    @Override
+    public CustomerUser findBasicInfoByEmail(String email) {
+        return null;
+    }
+
+    @Override
+    public CustomerUser find(UserId userId) {
+        return null;
+    }
+
+
+}
