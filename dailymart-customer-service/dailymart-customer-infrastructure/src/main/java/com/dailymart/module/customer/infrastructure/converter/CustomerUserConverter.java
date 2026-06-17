@@ -20,7 +20,7 @@ public interface CustomerUserConverter {
     @Mappings({
             @Mapping(target = "points", source = "customerUser.points.value"),
             @Mapping(target = "password", source = "customerUser.password.password"),
-            @Mapping(target = "phone", source = "customerUser.phoneNumber.phoneNumber"),
+            @Mapping(target = "phone", source = "customerUser.phone.phone"),
             @Mapping(target = "email", source = "customerUser.email.email"),
     })
     CustomerUserDO domainToDO(CustomerUser customerUser);

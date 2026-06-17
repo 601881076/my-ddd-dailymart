@@ -13,11 +13,11 @@ import java.io.Serializable;
  * Date 2026/6/15
  * Version 1.0
  **/
-public record CustomerUserPhone(String phoneNumber) implements Serializable {
+public record CustomerUserPhone(String phone) implements Serializable {
     public CustomerUserPhone {
-        if (StrUtil.isBlank(phoneNumber)) {
+        if (StrUtil.isBlank(phone)) {
             throw new BadCredentialsException("手机号不能为空");
-        } else if (!PhoneUtil.isMobile(phoneNumber)) {
+        } else if (!PhoneUtil.isMobile(phone)) {
             throw new BadCredentialsException("手机号格式不正确");
         }
     }

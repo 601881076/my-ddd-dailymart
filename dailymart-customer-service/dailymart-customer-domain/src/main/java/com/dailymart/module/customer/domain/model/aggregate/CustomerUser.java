@@ -40,7 +40,7 @@ public class CustomerUser implements Aggregate<UserId> {
     private CustomerUserEmail email;
 
     @Schema(description = "用户手机号")
-    private CustomerUserPhone phoneNumber;
+    private CustomerUserPhone phone;
 
     @Schema(description = "用户积分")
     private Points points;
