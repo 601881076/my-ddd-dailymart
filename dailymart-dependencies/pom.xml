@@ -119,6 +119,14 @@
                 <version>${apache-commons-collections4.version}</version>
             </dependency>
             <!-- apache 工具类 结束-->
+
+
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>${nimbus-jose-jwt.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 

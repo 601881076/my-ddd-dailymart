@@ -1,6 +1,7 @@
 package com.dailymart.module.customer.application.assembler;
 
 import com.dailymart.module.customer.application.dto.UserRegistrationDTO;
+import com.dailymart.module.customer.application.resp.UserLoginResp;
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -24,4 +25,9 @@ public interface CustomerUserAssembler {
     })
     UserRegistrationDTO domainToDTO(CustomerUser customerUser);
 
+    @Mappings({
+            @Mapping(target = "userName", source = "customerUser.userName.userName"),
+            @Mapping(target = "id", source = "customerUser.id.value")
+    })
+    UserLoginResp customerUserToLoginResp(CustomerUser customerUser);
 }

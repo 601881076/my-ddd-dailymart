@@ -1,6 +1,8 @@
 package com.dailymart.module.customer.infrastructure.repository;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
 import com.dailymart.module.customer.domain.model.valueobject.UserId;
 import com.dailymart.module.customer.domain.repository.CustomerUserRepository;
@@ -65,9 +67,18 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
         return null;
     }
 
+    /**
+     * 根据用户名称查找用户信息
+     *
+     * @param username 用户名称
+     * @return 用户信息
+     */
     @Override
     public CustomerUser findBasicInfoByUserName(String username) {
-        return null;
+        LambdaQueryWrapper<CustomerUserDO> queryWrapper = Wrappers.lambdaQuery(CustomerUserDO.class)
+                .eq(CustomerUserDO::getUserName, username);
+        CustomerUserDO customerUserDO = customerMapper.selectOne(queryWrapper);
+        return customerUserConverter.fromData(customerUserDO);
     }
 
     @Override

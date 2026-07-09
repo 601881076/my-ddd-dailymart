@@ -43,5 +43,11 @@
             <scope>test</scope>
         </dependency>
 
+        <!--移走，不然太重了-->
+        <dependency>
+            <groupId>com.nimbusds</groupId>
+            <artifactId>nimbus-jose-jwt</artifactId>
+        </dependency>
+
     </dependencies>
 </project>
