@@ -5,6 +5,8 @@ import com.dailymart.module.customer.application.dto.UsernamePasswordLoginDTO;
 import com.dailymart.module.customer.application.enums.LoginType;
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
 import com.dailymart.module.customer.domain.repository.CustomerUserRepository;
+import com.yitan.dailymart.springboot.starter.common.exception.ClientException;
+import com.yitan.dailymart.springboot.starter.common.exception.UserNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -36,11 +38,11 @@ public class UserNameLoginProvider extends AbstractLoginProvider{
         CustomerUser actualUser = customerUserRepository.findBasicInfoByUserName(usernamePasswordLoginDTO.getUsername());
 
         if (ObjectUtils.isEmpty(actualUser)) {
-            throw new RuntimeException("用户名不存在");
+            throw new UserNotFoundException();
         }
 
         if (!actualUser.getPassword().matches(usernamePasswordLoginDTO.getPassword())) {
-            throw new RuntimeException("用户名密码错误");
+            throw new ClientException("用户名密码错误");
         }
 
         return actualUser;
