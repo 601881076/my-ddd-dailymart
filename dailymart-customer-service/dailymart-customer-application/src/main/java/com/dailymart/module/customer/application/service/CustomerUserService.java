@@ -10,12 +10,15 @@ import com.dailymart.module.customer.domain.model.dp.CustomerUserEmail;
 import com.dailymart.module.customer.domain.model.dp.CustomerUserName;
 import com.dailymart.module.customer.domain.model.dp.CustomerUserPassword;
 import com.dailymart.module.customer.domain.model.dp.CustomerUserPhone;
+import com.dailymart.module.customer.domain.model.event.UserRegisteredEvent;
 import com.dailymart.module.customer.domain.repository.CustomerUserRepository;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -32,6 +35,7 @@ import java.util.List;
 public class CustomerUserService {
     private final CustomerUserRepository customerUserRepository;
     private final CustomerUserAssembler customerUserAssembler;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Schema(description = "登录策略列表")
     private final List<LoginProvider> providers;
@@ -73,6 +77,10 @@ public class CustomerUserService {
                 .build();
 
         CustomerUser registerUser = customerUserRepository.save(customerUser);
+
+        // 发布用户注册事件
+        eventPublisher.publishEvent(new UserRegisteredEvent(registerUser));
+
         return customerUserAssembler.domainToDTO(registerUser);
     }
 

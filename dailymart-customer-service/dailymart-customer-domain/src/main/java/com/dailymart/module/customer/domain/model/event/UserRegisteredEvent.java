@@ -14,11 +14,7 @@ public class UserRegisteredEvent extends LocalDomainEvent<CustomerUser> {
     @Serial
     private static final long serialVersionUID = -913852622150439450L;
 
-    @Getter
-    private final CustomerUser customerUser;
-
-    public UserRegisteredEvent(Object source, CustomerUser eventSource, CustomerUser customerUser) {
-        super(eventSource);
-        this.customerUser = customerUser;
+    public UserRegisteredEvent(CustomerUser customerUser) {
+        super(customerUser);
     }
 }
