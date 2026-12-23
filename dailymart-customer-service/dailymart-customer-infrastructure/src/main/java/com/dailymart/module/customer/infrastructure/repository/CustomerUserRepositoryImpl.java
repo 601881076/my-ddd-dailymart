@@ -32,16 +32,24 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
      * 保存后自动重置追踪条件
      */
     @Override
-    public CustomerUser save(CustomerUser customerUser) {
-        CustomerUserDO customerUserDO = customerUserConverter.domainToDO(customerUser);
+    public CustomerUser save(CustomerUser aggregate) {
+        if (aggregate.getId() != null && aggregate.getId().getValue() > 0) {
+            // update
+            CustomerUserDO customerUserDO = customerUserConverter.domainToDO(aggregate);
+            customerMapper.updateById(customerUserDO);
+            return aggregate;
+        }
+
+        // insert
+        CustomerUserDO customerUserDO = customerUserConverter.domainToDO(aggregate);
 
         int insert = customerMapper.insert(customerUserDO);
         if (insert < 1) {
             throw new RuntimeException("用户插入异常");
         }
 
-        customerUser.setId(new UserId(customerUserDO.getCustomerId()));
-        return customerUser;
+        aggregate.setId(new UserId(customerUserDO.getCustomerId()));
+        return aggregate;
     }
 
     /**
@@ -86,9 +94,20 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
         return null;
     }
 
+    /**
+     * 根据 用户ID 查找用户聚合对象
+     * @param userId
+     * @return
+     */
     @Override
     public CustomerUser find(UserId userId) {
-        return null;
+        CustomerUserDO customerUserDO = customerMapper.selectById(userId.getValue());
+        return customerUserConverter.fromData(customerUserDO);
+    }
+
+    @Override
+    public void remove(CustomerUser aggregate) {
+        return;
     }
 
 

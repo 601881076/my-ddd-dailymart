@@ -18,6 +18,10 @@ public class UserRegistrationListener {
     private final CustomerUserRepository customerUserRepository;
 
 
+    /**
+     * 监听用户注册事件，并在当前事务正式提交之前执行该方法。
+     * @param userRegisteredEvent
+     */
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
     public void handlerUserRegisteredEvent(UserRegisteredEvent userRegisteredEvent) {
         CustomerUser customerUser = (CustomerUser) userRegisteredEvent.getSource();

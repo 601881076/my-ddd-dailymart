@@ -61,6 +61,7 @@ public class CustomerUserService {
      * @param userRegistrationDTO 用户注册DTO
      * @return 用户注册信息
      */
+    @Transactional(rollbackFor = Exception.class)
     public UserRegistrationDTO register(UserRegistrationDTO userRegistrationDTO) {
         // 校验用户是否存在
         boolean exists = existsByUserNameOrEmailOrTelephone(userRegistrationDTO.getUserName(),
