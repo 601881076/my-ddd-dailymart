@@ -43,12 +43,12 @@ public class EntityDiff {
     private final Map<String, Diff> diffByFieldName = new HashMap<>();
     
     /**
-     * 判断比较结果是否为空。当前实现尚未检查字段差异，调用方可用 {@code getDiffs().isEmpty()} 判断。
+     * 判断聚合是否有字段差异。
      *
-     * @return 当前固定返回 {@code false}
+     * @return 未发现差异时返回 {@code true}
      */
     public boolean isEmpty() {
-        return false;
+        return diffByFieldName.isEmpty();
     }
     
     /**

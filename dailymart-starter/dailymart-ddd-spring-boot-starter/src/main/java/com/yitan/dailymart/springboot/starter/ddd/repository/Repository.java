@@ -14,42 +14,25 @@ import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
 public interface Repository<T extends Aggregate<ID>, ID extends Identifier<?>> {
 
     /**
-     * 将一个 Aggregate 附属到一个 Repository ，让它变为可追踪。
-     * Change-Tracking在下文会讲，非必须
+     * 删除聚合。
      *
-     * @param aggregate 聚合根
+     * @param aggregate 待删除的聚合根
      */
-    default void attach(T aggregate) {
-
-    }
+    void remove(T aggregate);
 
     /**
-     * 解除一个 Aggregate 的追踪
-     * Change-Tracking在下文会讲，非必须
+     * 通过标识查询聚合。
      *
-     * @param aggregate 聚合根
-     */
-    default void detach(T aggregate) {
-
-    }
-
-    /**
-     * 将一个Aggregate从Repository移除
-     * 操作后的aggregate对象自动取消追踪
-     */
-    default void remove(T aggregate) {
-
-    }
-
-    /**
-     * 通过ID寻找Aggregate。
-     * 找到的Aggregate自动是可追踪的
+     * @param id 聚合标识
+     * @return 聚合根，未找到时返回 null
      */
     T find(ID id);
 
     /**
-     * 保存一个Aggregate
-     * 保存后自动重置追踪条件
+     * 保存聚合。
+     *
+     * @param aggregate 待保存的聚合根
+     * @return 保存后的聚合根
      */
     T save(T aggregate);
 }
