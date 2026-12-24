@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -28,26 +32,26 @@ import java.io.Serial;
  * @date 2023/5/26 22:57
  */
 public class BusinessException extends AbstractException {
-    
+
     @Serial
     private static final long serialVersionUID = -4211441659856381357L;
-    
+
     public BusinessException() {
         this(ErrorCode.SERVICE_ERROR, null, null);
     }
-    
+
     public BusinessException(String message) {
         this(ErrorCode.SERVICE_ERROR, message, null);
     }
-    
+
     public BusinessException(ErrorCode errorCode) {
         this(errorCode, errorCode.getMessage(), null);
     }
-    
+
     public BusinessException(ErrorCode errorCode, String message) {
         this(errorCode, message, null);
     }
-    
+
     public BusinessException(ErrorCode errorCode, String message, Throwable throwable) {
         super(errorCode, message, throwable);
     }

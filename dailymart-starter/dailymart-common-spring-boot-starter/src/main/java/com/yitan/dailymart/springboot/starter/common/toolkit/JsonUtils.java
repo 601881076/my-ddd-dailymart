@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -40,9 +44,9 @@ import java.util.Objects;
 @UtilityClass
 @Slf4j
 public class JsonUtils {
-    
+
     private static final ObjectMapper OBJECT_MAPPER = ObjectMapperInstance.INSTANCE.getObjectMapper();
-    
+
     /**
      * 对象转Json格式化
      * @param obj 对象
@@ -59,14 +63,14 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     public <T> byte[] obj2Byte(T obj) throws JsonProcessingException {
         if (obj == null) {
             return null;
         }
         return OBJECT_MAPPER.writeValueAsBytes(obj);
     }
-    
+
     /**
      * 对象转Json格式字符串(格式化的Json字符串)
      * @param obj 对象
@@ -83,22 +87,22 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     public <T> T reader2Obj(Reader reader, Class<T> tClass) throws IOException {
-        
+
         if (reader == null) {
             return null;
         }
         return OBJECT_MAPPER.readValue(reader, tClass);
     }
-    
+
     public <T> T inputStream2Obj(InputStream input, Class<T> tClass) throws IOException {
         if (input == null) {
             return null;
         }
         return OBJECT_MAPPER.readValue(input, tClass);
     }
-    
+
     public <T> T byte2Obj(byte[] bytes, Class<T> tClass) {
         if (bytes == null) {
             return null;
@@ -110,7 +114,7 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     /**
      * 字符串转换为自定义对象
      * @param str 要转换的字符串
@@ -129,7 +133,7 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     public <T> T string2Obj(String str, TypeReference<T> typeReference) {
         if (StringUtils.isEmpty(str) || typeReference == null) {
             return null;
@@ -141,7 +145,7 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     public <T> T string2Obj(String str, Class<?> collectionClazz, Class<?>... elementClazz) {
         JavaType javaType = OBJECT_MAPPER.getTypeFactory().constructParametricType(collectionClazz, elementClazz);
         try {
@@ -151,7 +155,7 @@ public class JsonUtils {
             return null;
         }
     }
-    
+
     /**
      * 格式转换
      * @param data 待转对象
@@ -161,5 +165,5 @@ public class JsonUtils {
     public Object convertValue(Object data, JavaType javaType) {
         return OBJECT_MAPPER.convertValue(data, javaType);
     }
-    
+
 }

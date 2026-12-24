@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.enums;
 
 /**
@@ -7,9 +11,7 @@ package com.dailymart.module.customer.application.enums;
  * Version 1.0
  **/
 public enum LoginType {
-    USERNAME_PASSWORD,
-    PHONE_SMS,
-    EMAIL_CODE;
+    USERNAME_PASSWORD, PHONE_SMS, EMAIL_CODE;
 
     /**
      * 提供此方法是为了替换原始的 valueOf 方法,捕获参数异常,用户转换成自定义异常.
@@ -19,7 +21,7 @@ public enum LoginType {
      */
     public static LoginType parseLoginType(String loginTypeStr) {
         try {
-           return LoginType.valueOf(loginTypeStr.toUpperCase());
+            return LoginType.valueOf(loginTypeStr.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new RuntimeException("不支持此登录方式: " + loginTypeStr);
         }

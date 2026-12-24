@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.infrastructure.converter;
 
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
@@ -19,25 +23,14 @@ import org.mapstruct.Named;
 @Mapper(componentModel = "spring")
 public interface CustomerUserConverter {
 
-
-    @Mappings({
-            @Mapping(target = "customerId", source = "customerUser.id.value"),
-            @Mapping(target = "userName", source = "customerUser.userName.userName"),
-            @Mapping(target = "points", source = "customerUser.points.value"),
-            @Mapping(target = "password", source = "customerUser.password.password"),
-            @Mapping(target = "phone", source = "customerUser.phone.phone"),
-            @Mapping(target = "email", source = "customerUser.email.email"),
-    })
+    @Mappings({@Mapping(target = "customerId", source = "customerUser.id.value"), @Mapping(target = "userName", source = "customerUser.userName.userName"),
+            @Mapping(target = "points", source = "customerUser.points.value"), @Mapping(target = "password", source = "customerUser.password.password"),
+            @Mapping(target = "phone", source = "customerUser.phone.phone"), @Mapping(target = "email", source = "customerUser.email.email"),})
     CustomerUserDO domainToDO(CustomerUser customerUser);
 
-    @Mappings({
-            @Mapping(target = "id", source = "customerId", qualifiedByName = "mapUserId"),
-            @Mapping(source = "points", target = "points.value"),
-            @Mapping(source = "password", target = "password", qualifiedByName = "mapPassword"),
-            @Mapping(source = "phone", target = "phone.phone"),
-            @Mapping(source = "email", target = "email.email"),
-            @Mapping(source = "userName", target = "userName.userName"),
-    })
+    @Mappings({@Mapping(target = "id", source = "customerId", qualifiedByName = "mapUserId"), @Mapping(source = "points", target = "points.value"),
+            @Mapping(source = "password", target = "password", qualifiedByName = "mapPassword"), @Mapping(source = "phone", target = "phone.phone"), @Mapping(source = "email", target = "email.email"),
+            @Mapping(source = "userName", target = "userName.userName"),})
     CustomerUser fromData(CustomerUserDO customerUserDO);
 
     @Named("mapUserId")

@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.dp;
 
 import cn.hutool.core.util.StrUtil;

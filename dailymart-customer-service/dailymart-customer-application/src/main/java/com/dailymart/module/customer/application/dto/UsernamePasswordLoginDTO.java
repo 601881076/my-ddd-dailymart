@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.dto;
 
 import com.dailymart.module.customer.application.enums.LoginType;
@@ -24,5 +28,7 @@ public class UsernamePasswordLoginDTO extends UserLoginDTO {
     private final String password;
 
     @Override
-    public LoginType getLoginType() {return LoginType.USERNAME_PASSWORD;}
+    public LoginType getLoginType() {
+        return LoginType.USERNAME_PASSWORD;
+    }
 }

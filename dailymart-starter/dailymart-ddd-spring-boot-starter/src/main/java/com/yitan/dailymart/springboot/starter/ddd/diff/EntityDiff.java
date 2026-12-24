@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -26,22 +30,22 @@ import java.util.Map;
  * 保存实体快照与当前对象的比较结果，按字段名记录差异，并单独维护实体的修改标记。
  */
 public class EntityDiff {
-    
+
     /**
      * 表示无差异的共享实例。该实例可变，调用方应将其视为只读对象。
      */
     public static final EntityDiff EMPTY = new EntityDiff();
-    
+
     /**
      * 实体修改标记。{@code DiffUtils.diff} 比较完所有字段后，根据是否存在字段差异设置此标记。
      */
     private boolean isSelfModified;
-    
+
     /**
      * 以实体字段名为键，保存普通字段的值变化（{@link SingleDiff}）或列表元素的增删改（{@link ListDiff}）。
      */
     private final Map<String, Diff> diffByFieldName = new HashMap<>();
-    
+
     /**
      * 判断聚合是否有字段差异。
      *
@@ -50,7 +54,7 @@ public class EntityDiff {
     public boolean isEmpty() {
         return diffByFieldName.isEmpty();
     }
-    
+
     /**
      * 读取实体的修改标记。直接增删字段差异不会自动更新此标记。
      *
@@ -59,7 +63,7 @@ public class EntityDiff {
     public boolean isSelfModified() {
         return isSelfModified;
     }
-    
+
     /**
      * 按实体字段名查找对应的差异。
      *
@@ -69,7 +73,7 @@ public class EntityDiff {
     public Diff getDiff(String fieldName) {
         return diffByFieldName.get(fieldName);
     }
-    
+
     /**
      * 设置实体的修改标记，保留已记录的字段差异。
      *
@@ -78,7 +82,7 @@ public class EntityDiff {
     public void setSelfModified(boolean selfModified) {
         isSelfModified = selfModified;
     }
-    
+
     /**
      * 记录字段差异，同一字段重复写入时覆盖原有记录。
      *
@@ -88,7 +92,7 @@ public class EntityDiff {
     public void addDiff(String fieldName, Diff diff) {
         this.diffByFieldName.put(fieldName, diff);
     }
-    
+
     /**
      * 获取全部字段差异。
      *
@@ -97,5 +101,5 @@ public class EntityDiff {
     public Map<String, Diff> getDiffs() {
         return diffByFieldName;
     }
-    
+
 }

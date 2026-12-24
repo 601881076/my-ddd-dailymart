@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.assembler;
 
 import com.dailymart.module.customer.application.dto.UserRegistrationDTO;
@@ -17,17 +21,10 @@ import org.mapstruct.Mappings;
 @Mapper(componentModel = "spring")
 public interface CustomerUserAssembler {
 
-    @Mappings({
-            @Mapping(target = "userName", source = "customerUser.userName.userName"),
-            @Mapping(target = "password", ignore = true),
-            @Mapping(target = "phone", source = "customerUser.phone.phone"),
-            @Mapping(target = "email", source = "customerUser.email.email"),
-    })
+    @Mappings({@Mapping(target = "userName", source = "customerUser.userName.userName"), @Mapping(target = "password", ignore = true), @Mapping(target = "phone", source = "customerUser.phone.phone"),
+            @Mapping(target = "email", source = "customerUser.email.email"),})
     UserRegistrationDTO domainToDTO(CustomerUser customerUser);
 
-    @Mappings({
-            @Mapping(target = "userName", source = "customerUser.userName.userName"),
-            @Mapping(target = "id", source = "customerUser.id.value")
-    })
+    @Mappings({@Mapping(target = "userName", source = "customerUser.userName.userName"), @Mapping(target = "id", source = "customerUser.id.value")})
     UserLoginResp customerUserToLoginResp(CustomerUser customerUser);
 }

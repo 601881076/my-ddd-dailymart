@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,12 +42,8 @@ public class GlobalResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 
     @SneakyThrows
     @Override
-    public Object beforeBodyWrite(Object body,
-                                  MethodParameter returnType,
-                                  MediaType selectedContentType,
-                                  Class<? extends HttpMessageConverter<?>> selectedConverterType,
-                                  ServerHttpRequest request,
-                                  ServerHttpResponse response) {
+    public Object beforeBodyWrite(Object body, MethodParameter returnType, MediaType selectedContentType, Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request,
+            ServerHttpResponse response) {
         if (body instanceof String) {
             // 当响应体是String类型时，使用ObjectMapper转换，因为Spring默认使用StringHttpMessageConverter处理字符串，不会将字符串识别为JSON
             return objectMapper.writeValueAsString(ResultHelper.success(body));

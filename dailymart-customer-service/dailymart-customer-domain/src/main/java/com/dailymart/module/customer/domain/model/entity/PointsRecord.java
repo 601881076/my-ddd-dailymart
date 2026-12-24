@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.entity;
 
 import com.dailymart.module.customer.domain.model.valueobject.Points;

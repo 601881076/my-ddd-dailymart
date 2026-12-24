@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.common.result;
 
 import lombok.Data;

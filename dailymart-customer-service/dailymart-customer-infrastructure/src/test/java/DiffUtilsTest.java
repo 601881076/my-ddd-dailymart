@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -32,29 +36,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DiffUtilsTest {
-    
+
     @Test
     public void diffObject() throws IllegalAccessException, IOException, ClassNotFoundException {
         // 实时对象
-        CustomerUser realObj = CustomerUser.builder()
-                .id(new UserId(31L))
-                .points(new Points(100))
-                .build();
-        
+        CustomerUser realObj = CustomerUser.builder().id(new UserId(31L)).points(new Points(100)).build();
+
         // 快照对象
         CustomerUser snapshotObj = SnapshotUtils.snapshot(realObj);
         snapshotObj.setId(new UserId(2L));
         snapshotObj.setPoints(new Points(200));
-        
+
         EntityDiff diff = DiffUtils.diff(realObj, snapshotObj);
-        
+
         assertTrue(diff.isSelfModified());
         assertEquals(2, diff.getDiffs().size());
-        
+
         System.out.println("========非集合类型 Diff 校验通过========");
-        
+
     }
-    
+
     // @Test
     // public void diffWithList() throws IllegalAccessException, IOException, ClassNotFoundException {
     // // 实时对象
@@ -101,7 +102,7 @@ public class DiffUtilsTest {
     //
     // System.out.println("========集合类型 Diff 校验通过========");
     // }
-    
+
     // @Test
     // public void diffWithNormal() throws IllegalAccessException, IOException, ClassNotFoundException {
     // //实时对象
@@ -147,5 +148,5 @@ public class DiffUtilsTest {
     // }
     // }
     // }
-    
+
 }

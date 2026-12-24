@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.infrastructure.dao.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

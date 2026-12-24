@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -30,18 +34,18 @@ import java.util.Map;
  * @date 2023/11/18 09:57
  */
 public final class SpringBeanUtils {
-    
+
     private static final SpringBeanUtils INSTANCE = new SpringBeanUtils();
-    
+
     private ApplicationContext applicationContext;
-    
+
     private SpringBeanUtils() {
     }
-    
+
     public static SpringBeanUtils getInstance() {
         return INSTANCE;
     }
-    
+
     /**
      * 通过name获取 Bean.
      *
@@ -51,7 +55,7 @@ public final class SpringBeanUtils {
     public Object getBean(String name) {
         return applicationContext.getBean(name);
     }
-    
+
     /**
      * 通过class获取Bean.
      * @param type class类型
@@ -61,7 +65,7 @@ public final class SpringBeanUtils {
     public <T> T getBean(Class<T> type) {
         return applicationContext.getBean(type);
     }
-    
+
     /**
      * 通过name,以及Clazz返回指定的Bean
      *
@@ -73,7 +77,7 @@ public final class SpringBeanUtils {
     public <T> T getBean(String name, Class<T> type) {
         return applicationContext.getBean(name, type);
     }
-    
+
     /**
      * 通过class获取bean map对象
      * @param type 类型
@@ -81,7 +85,7 @@ public final class SpringBeanUtils {
     public <T> Map<String, T> getBeansOfType(Class<T> type) {
         return applicationContext.getBeansOfType(type);
     }
-    
+
     /**
      * set application context.
      *

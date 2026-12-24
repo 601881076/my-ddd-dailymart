@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.ddd.event;
 
 import org.springframework.context.ApplicationEvent;

@@ -1,5 +1,8 @@
-package com.dailymart.module.customer.domain.model.dp;
+/*
+ * DailyMart
+ */
 
+package com.dailymart.module.customer.domain.model.dp;
 
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.ReUtil;

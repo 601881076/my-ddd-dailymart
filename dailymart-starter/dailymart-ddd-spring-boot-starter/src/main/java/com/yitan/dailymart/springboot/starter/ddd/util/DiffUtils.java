@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -19,7 +23,6 @@
 
 package com.yitan.dailymart.springboot.starter.ddd.util;
 
-
 import com.yitan.dailymart.springboot.starter.ddd.diff.*;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Entity;
 
@@ -32,7 +35,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class DiffUtils {
-    
+
     /**
      * Compares two objects field by field and returns their differences in an EntityDiff object.
      *
@@ -47,27 +50,27 @@ public class DiffUtils {
         if (!snapshot.getClass().equals(object.getClass())) {
             throw new IllegalArgumentException("Objects must be of the same type");
         }
-        
+
         Field[] fields = snapshot.getClass().getDeclaredFields();
         EntityDiff diff = new EntityDiff();
-        
+
         for (Field field : fields) {
             field.setAccessible(true);
             Object oldValue = field.get(snapshot);
             Object newValue = field.get(object);
-            
+
             Diff fieldDiff = doDiff(field.getType(), oldValue, newValue);
-            
+
             if (fieldDiff != null) {
                 diff.addDiff(field.getName(), fieldDiff);
             }
         }
-        
+
         diff.setSelfModified(!diff.getDiffs().isEmpty());
-        
+
         return diff;
     }
-    
+
     /**
      * Performs a difference check between two objects.
      *
@@ -80,18 +83,18 @@ public class DiffUtils {
         // if (Objects.isNull(oldObj) || Objects.isNull(newObj)) {
         // return null;
         // }
-        
+
         // Handle lists
         if (type.equals(List.class)) {
             return doListDiff((List<?>) oldObj, (List<?>) newObj);
         }
-        
+
         if (isDiff(oldObj, newObj)) {
             return new SingleDiff(oldObj, newObj);
         }
         return null;
     }
-    
+
     /**
      * Performs a difference check between two lists.
      * 在DDD中应该不考虑非Entity的类型，所以后面一个if可以删除
@@ -103,7 +106,7 @@ public class DiffUtils {
         ListDiff diffs = new ListDiff();
         diffs.setOldValue(oldList);
         diffs.setNewValue(newList);
-        
+
         if (oldList == null && newList == null) {
             return null;
         }
@@ -116,7 +119,7 @@ public class DiffUtils {
         }
         // 检查第一个元素是否为Entity类型
         // boolean isEntityType = oldList.size() > 0 && oldList.get(0) instanceof Entity;
-        
+
         if (isEntityType) {
             handleEntityType(oldList, newList, diffs);
         } else {
@@ -125,7 +128,7 @@ public class DiffUtils {
         }
         return diffs.size() > 0 ? diffs : null;
     }
-    
+
     /**
      * 处理元素类型为Entity的列表，并找出两个列表之间的差异。
      * 将找到的差异以SingleDiff对象的形式添加到提供的ListDiff对象中。
@@ -139,17 +142,16 @@ public class DiffUtils {
             newList.forEach(obj -> addDiff(diffs, null, obj, DiffType.ADDED));
             return;
         }
-        
+
         if (newList == null && oldList != null) {
             oldList.forEach(obj -> addDiff(diffs, obj, null, DiffType.REMOVED));
             return;
         }
-        
+
         // 创建一个Map，以存储oldList中的元素，使用它们的标识符作为键。
         // 这对于快速查找具有特定标识符的旧元素非常有用。
-        Map<Object, Object> oldItemsByIdentifier = oldList != null ? oldList.stream()
-                .collect(Collectors.toMap(DiffUtils::getIdentifier, Function.identity())) : new HashMap<>();
-        
+        Map<Object, Object> oldItemsByIdentifier = oldList != null ? oldList.stream().collect(Collectors.toMap(DiffUtils::getIdentifier, Function.identity())) : new HashMap<>();
+
         if (newList != null) {
             for (Object newItem : newList) {
                 Object newIdentifier = getIdentifier(newItem);
@@ -161,9 +163,9 @@ public class DiffUtils {
                 }
             }
         }
-        
+
         oldItemsByIdentifier.values().forEach(oldItem -> addDiff(diffs, oldItem, null, DiffType.REMOVED));
-        
+
         // 遍历newList中的每个元素
         /*
          * for (Object newItem : newList) { Object newIdentifier = getIdentifier(newItem);
@@ -177,13 +179,13 @@ public class DiffUtils {
          * diffs.addDiff(singleDiff); addDiff(diffs, oldItem, null, DiffType.REMOVED); }
          */
     }
-    
+
     private static void addDiff(ListDiff diffs, Object oldItem, Object newItem, DiffType type) {
         SingleDiff singleDiff = new SingleDiff(oldItem, newItem);
         singleDiff.setType(type);
         diffs.addDiff(singleDiff);
     }
-    
+
     /**
      * 处理元素类型非Entity的列表，并找出两个列表之间的差异。
      * 将找到的差异以SingleDiff对象的形式添加到提供的ListDiff对象中。
@@ -199,7 +201,7 @@ public class DiffUtils {
                 // 如果当前索引在oldList和newList的范围内，则比较相应的元素
                 Object oldItem = oldList.get(i);
                 Object newItem = newList.get(i);
-                
+
                 // 如果元素不相等，说明它们已经被修改。创建一个SingleDiff对象，设置类型为MODIFIED，并添加到diffs中。
                 if (!Objects.equals(oldItem, newItem)) {
                     SingleDiff singleDiff = new SingleDiff(oldItem, newItem);
@@ -221,7 +223,7 @@ public class DiffUtils {
             }
         }
     }
-    
+
     /**
      * get Identifier
      * @param entity entity Object
@@ -233,7 +235,7 @@ public class DiffUtils {
         }
         return null;
     }
-    
+
     /**
      * Check if the provided objects are different.
      *

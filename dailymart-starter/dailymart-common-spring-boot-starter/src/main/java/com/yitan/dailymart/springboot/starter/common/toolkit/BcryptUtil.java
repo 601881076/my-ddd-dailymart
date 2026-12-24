@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.common.toolkit;
 
 import cn.hutool.crypto.digest.BCrypt;

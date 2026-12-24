@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.infrastructure.dao.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
@@ -37,6 +41,5 @@ public class CustomerUserDO {
 
     @Schema(description = "用户积分")
     private int points;
-
 
 }

@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.ddd.manager;
 
 import com.yitan.dailymart.springboot.starter.ddd.diff.DiffType;

@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.infrastructure.repository;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -63,9 +67,7 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
     @Override
     public Long countByUserNameOrEmailOrTelephone(String userName, String email, String phone) {
         QueryWrapper<CustomerUserDO> queryWrapper = new QueryWrapper<>();
-        queryWrapper.or().eq("user_name", userName)
-                .or().eq("email", email)
-                .or().eq("phone", phone);
+        queryWrapper.or().eq("user_name", userName).or().eq("email", email).or().eq("phone", phone);
 
         return customerMapper.selectCount(queryWrapper);
     }
@@ -83,8 +85,7 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
      */
     @Override
     public CustomerUser findBasicInfoByUserName(String username) {
-        LambdaQueryWrapper<CustomerUserDO> queryWrapper = Wrappers.lambdaQuery(CustomerUserDO.class)
-                .eq(CustomerUserDO::getUserName, username);
+        LambdaQueryWrapper<CustomerUserDO> queryWrapper = Wrappers.lambdaQuery(CustomerUserDO.class).eq(CustomerUserDO::getUserName, username);
         CustomerUserDO customerUserDO = customerMapper.selectOne(queryWrapper);
         return customerUserConverter.fromData(customerUserDO);
     }
@@ -109,6 +110,5 @@ public class CustomerUserRepositoryImpl implements CustomerUserRepository {
     public void remove(CustomerUser aggregate) {
         return;
     }
-
 
 }

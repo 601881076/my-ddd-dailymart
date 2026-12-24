@@ -1,0 +1,18 @@
+# DailyMart 代码格式
+
+在项目根目录使用 JDK 17 执行以下命令。单独调用 Spotless 时排除独立的 BOM 模块 `dailymart-dependencies`，它没有 Java 源码，也没有继承根 POM 的插件配置。
+
+```sh
+# 格式化 Java 源码和测试代码，会修改文件
+mvn -pl '!dailymart-dependencies' spotless:apply
+
+# 只检查格式
+mvn -pl '!dailymart-dependencies' spotless:check
+
+# 完整构建，在 verify 阶段自动检查格式
+mvn verify
+```
+
+只处理单个模块时，可执行 `mvn -pl :dailymart-customer-domain spotless:apply`。
+
+格式规则见 [Eclipse Formatter 配置](dailymart_spotless_formatter.xml)。[文件头模板](license-header) 末尾的空行用于分隔文件头和正文。已有的版权声明保留在项目文件头下方。

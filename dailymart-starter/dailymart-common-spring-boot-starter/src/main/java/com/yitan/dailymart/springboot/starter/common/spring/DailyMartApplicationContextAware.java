@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -30,7 +34,7 @@ import org.springframework.context.ApplicationContextAware;
  * @date 2023/11/18 09:55
  */
 public class DailyMartApplicationContextAware implements ApplicationContextAware {
-    
+
     @Override
     public void setApplicationContext(final ApplicationContext applicationContext) throws BeansException {
         SpringBeanUtils.getInstance().setApplicationContext(applicationContext);

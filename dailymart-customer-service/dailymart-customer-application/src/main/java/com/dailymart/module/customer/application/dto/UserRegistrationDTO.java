@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;

@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.common.exception;
 
 import java.io.Serial;
@@ -8,7 +12,7 @@ import java.io.Serial;
  * Date 2026/6/15
  * Version 1.0
  **/
-public class ClientException extends AbstractException{
+public class ClientException extends AbstractException {
 
     @Serial
     private static final long serialVersionUID = 1L;

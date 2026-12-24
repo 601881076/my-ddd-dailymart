@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.valueobject;
 
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;

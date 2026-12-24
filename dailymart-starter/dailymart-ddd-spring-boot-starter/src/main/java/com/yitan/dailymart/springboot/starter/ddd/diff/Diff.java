@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -21,10 +25,10 @@ package com.yitan.dailymart.springboot.starter.ddd.diff;
 
 /** mark 接口 */
 public interface Diff {
-    
+
     Object getOldValue();
-    
+
     Object getNewValue();
-    
+
     DiffType getType();
 }

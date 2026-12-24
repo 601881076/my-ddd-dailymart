@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.aggregate;
 
 import com.dailymart.module.customer.domain.model.dp.CustomerUserEmail;
@@ -96,18 +100,4 @@ public class CustomerUser implements Aggregate<UserId> {
         this.deliveryAddresses.add(deliveryAddress);
     }
 
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

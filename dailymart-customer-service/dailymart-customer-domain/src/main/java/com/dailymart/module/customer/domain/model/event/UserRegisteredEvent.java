@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.event;
 
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;

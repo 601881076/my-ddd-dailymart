@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -34,8 +38,7 @@ import java.util.Objects;
  * @param <T> 聚合根类型
  * @param <ID> 聚合标识类型
  */
-public abstract class AggregateRepositorySupport<T extends Aggregate<ID>, ID extends Identifier<?>>
-        implements TrackedRepository<T, ID> {
+public abstract class AggregateRepositorySupport<T extends Aggregate<ID>, ID extends Identifier<?>> implements TrackedRepository<T, ID> {
 
     @Getter
     private final Class<T> targetClass;

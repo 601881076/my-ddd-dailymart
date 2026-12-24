@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.domain.model.valueobject;
 
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
@@ -31,10 +35,10 @@ public class RecordId implements Identifier<Long> {
 
     @Override
     public boolean equals(Object o) {
-       if (this == o)
-           return true;
-       if (o == null || getClass() != o.getClass())
-           return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         RecordId recordId = (RecordId) o;
         return Objects.equals(id, recordId.id);
     }

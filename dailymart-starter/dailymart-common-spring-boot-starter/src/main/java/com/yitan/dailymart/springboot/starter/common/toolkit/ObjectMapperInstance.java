@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -52,20 +56,19 @@ public enum ObjectMapperInstance {
     private static final String DEFAULT_DATE_FORMAT = "yyyy-MM-dd";
     private static final String DEFAULT_TIME_FORMAT = "HH:mm:ss";
 
-
     ObjectMapperInstance() {
         objectMapper = new ObjectMapper();
         // 注册自定义模块
         initialize();
     }
-    
+
     /**
      * 配置类型转换
      */
     private void initialize() {
         CustomJsonModule customJsonModule = new CustomJsonModule();
 
-        //注册JDK8时间转换器
+        // 注册JDK8时间转换器
         JavaTimeModule javaTimeModule = new JavaTimeModule();
         javaTimeModule.addDeserializer(LocalDate.class, new LocalDateDeserializer(DateTimeFormatter.ofPattern(DEFAULT_DATE_FORMAT)));
         javaTimeModule.addSerializer(LocalDate.class, new LocalDateSerializer(DateTimeFormatter.ofPattern(DEFAULT_DATE_FORMAT)));
@@ -76,5 +79,5 @@ public enum ObjectMapperInstance {
 
         objectMapper.registerModule(customJsonModule).registerModule(javaTimeModule);
     }
-    
+
 }

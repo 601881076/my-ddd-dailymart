@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.interfaces.factory;
 
 import com.dailymart.module.customer.application.dto.UserLoginDTO;
@@ -19,10 +23,7 @@ public class LoginDTOFactory {
     public static UserLoginDTO getLoginDTO(Map<String, String> parameters) {
         String loginTypeStr = parameters.get("loginType");
 
-        LoginType loginType = Optional.ofNullable(loginTypeStr)
-                .map(String::toUpperCase)
-                .map(LoginType::parseLoginType)
-                .orElseThrow(() -> new RuntimeException("loginType must be provided"));
+        LoginType loginType = Optional.ofNullable(loginTypeStr).map(String::toUpperCase).map(LoginType::parseLoginType).orElseThrow(() -> new RuntimeException("loginType must be provided"));
 
         return switch (loginType) {
             case USERNAME_PASSWORD -> new UsernamePasswordLoginDTO(parameters.get("userName"), parameters.get("password"));

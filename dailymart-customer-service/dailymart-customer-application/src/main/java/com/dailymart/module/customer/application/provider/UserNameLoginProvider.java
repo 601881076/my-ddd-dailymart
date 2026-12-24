@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.provider;
 
 import com.dailymart.module.customer.application.dto.UserLoginDTO;
@@ -21,7 +25,7 @@ import org.springframework.stereotype.Component;
  **/
 @Component
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class UserNameLoginProvider extends AbstractLoginProvider{
+public class UserNameLoginProvider extends AbstractLoginProvider {
 
     private final CustomerUserRepository customerUserRepository;
 
@@ -33,7 +37,7 @@ public class UserNameLoginProvider extends AbstractLoginProvider{
      */
     @Override
     protected CustomerUser authenticate(UserLoginDTO loginDTO) {
-        UsernamePasswordLoginDTO  usernamePasswordLoginDTO = (UsernamePasswordLoginDTO) loginDTO;
+        UsernamePasswordLoginDTO usernamePasswordLoginDTO = (UsernamePasswordLoginDTO) loginDTO;
 
         CustomerUser actualUser = customerUserRepository.findBasicInfoByUserName(usernamePasswordLoginDTO.getUsername());
 
@@ -56,8 +60,7 @@ public class UserNameLoginProvider extends AbstractLoginProvider{
     @Override
     protected void preAuthenticationCheck(UserLoginDTO loginDTO) {
         UsernamePasswordLoginDTO usernamePasswordLoginDTO = (UsernamePasswordLoginDTO) loginDTO;
-        if (StringUtils.isEmpty(usernamePasswordLoginDTO.getUsername()) ||
-                StringUtils.isEmpty(usernamePasswordLoginDTO.getPassword())) {
+        if (StringUtils.isEmpty(usernamePasswordLoginDTO.getUsername()) || StringUtils.isEmpty(usernamePasswordLoginDTO.getPassword())) {
             throw new IllegalArgumentException("用户名或密码错误");
         }
     }

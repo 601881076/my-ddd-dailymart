@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.dto;
 
 import com.dailymart.module.customer.application.enums.LoginType;

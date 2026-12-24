@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -25,78 +29,78 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ListDiff extends AbstractList<Diff> implements Diff {
-    
+
     private List<?> oldValue;
     private List<?> newValue;
-    
+
     private DiffType type;
-    
+
     private List<Diff> diffs = new ArrayList<>();
-    
+
     @Override
     public Diff get(int index) {
         return diffs.get(index);
     }
-    
+
     @Override
     public Iterator<Diff> iterator() {
         return new InnerIterator<>(diffs);
     }
-    
+
     @Override
     public int size() {
         return diffs.size();
     }
-    
+
     @Override
     public Object getOldValue() {
         return null;
     }
-    
+
     @Override
     public Object getNewValue() {
         return null;
     }
-    
+
     @Override
     public DiffType getType() {
         return type;
     }
-    
+
     public void setType(DiffType type) {
         this.type = type;
     }
-    
+
     public void setOldValue(List<?> oldValue) {
         this.oldValue = oldValue;
     }
-    
+
     public void setNewValue(List<?> newValue) {
         this.newValue = newValue;
     }
-    
+
     public void addDiffs(List<Diff> diffs) {
         this.diffs = diffs;
     }
-    
+
     public void addDiff(Diff diff) {
         this.diffs.add(diff);
     }
-    
+
     class InnerIterator<E> implements Iterator<E> {
-        
+
         private int cursor = 0;
         private List<E> duplicate;
-        
+
         public InnerIterator(List<E> collections) {
             this.duplicate = collections;
         }
-        
+
         @Override
         public void remove() {
             Iterator.super.remove();
         }
-        
+
         @Override
         public boolean hasNext() {
             if (cursor < diffs.size()) {
@@ -104,7 +108,7 @@ public class ListDiff extends AbstractList<Diff> implements Diff {
             }
             return false;
         }
-        
+
         @Override
         public E next() {
             return duplicate.get(cursor++);

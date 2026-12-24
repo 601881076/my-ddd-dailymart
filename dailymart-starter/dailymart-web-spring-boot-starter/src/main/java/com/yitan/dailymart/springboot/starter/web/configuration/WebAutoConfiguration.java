@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.web.configuration;
 
 import com.yitan.dailymart.springboot.starter.web.GlobalExceptionHandler;
@@ -13,8 +17,8 @@ import org.springframework.context.annotation.Bean;
  * Date 2026/12/16
  * Version 1.0
  **/
-@SpringBootConfiguration        // 告诉 Spring Boot，这是一个应用配置类
-@ConditionalOnWebApplication    // 只有当前应用是 Web 应用时，这个配置类才生效
+@SpringBootConfiguration // 告诉 Spring Boot，这是一个应用配置类
+@ConditionalOnWebApplication // 只有当前应用是 Web 应用时，这个配置类才生效
 public class WebAutoConfiguration {
 
     /**
@@ -31,7 +35,7 @@ public class WebAutoConfiguration {
      */
     @Bean
     @ConditionalOnMissingBean(GlobalResponseBodyAdvice.class)
-    public GlobalResponseBodyAdvice dailyMartGlobalResponseBodyAdvice(){
+    public GlobalResponseBodyAdvice dailyMartGlobalResponseBodyAdvice() {
         return new GlobalResponseBodyAdvice();
     }
 }

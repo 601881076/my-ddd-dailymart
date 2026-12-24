@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.common.exception;
 
 import lombok.Getter;
@@ -21,11 +25,7 @@ public abstract class AbstractException extends RuntimeException {
     private final String message;
 
     public AbstractException(ErrorCode errorCode, String message, Throwable throwable) {
-        this(
-                errorCode.getCode(),
-                Optional.ofNullable(message).orElse(errorCode.getMessage()),
-                throwable
-        );
+        this(errorCode.getCode(), Optional.ofNullable(message).orElse(errorCode.getMessage()), throwable);
     }
 
     public AbstractException(String code, String message, Throwable throwable) {

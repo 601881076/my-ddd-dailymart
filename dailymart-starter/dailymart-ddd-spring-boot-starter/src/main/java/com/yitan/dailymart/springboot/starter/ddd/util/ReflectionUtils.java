@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -19,14 +23,13 @@
 
 package com.yitan.dailymart.springboot.starter.ddd.util;
 
-
 import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
 
 import java.lang.reflect.Field;
 
 public class ReflectionUtils {
-    
+
     /**
      * Sets the value of the specified field in the given aggregate to the provided value.
      * The field is identified by its name. This method is intended to be used with objects
@@ -39,16 +42,15 @@ public class ReflectionUtils {
      * @param <ID>      the type of the identifier
      * @throws IllegalArgumentException if the field does not exist, cannot be accessed, or if inputs are invalid.
      */
-    public static <T extends Aggregate<ID>, ID extends Identifier<?>> void writeField(
-                                                                                      String fieldName, T aggregate, ID value) {
-        
+    public static <T extends Aggregate<ID>, ID extends Identifier<?>> void writeField(String fieldName, T aggregate, ID value) {
+
         if (fieldName == null || fieldName.isEmpty()) {
             throw new IllegalArgumentException("Field name cannot be null or empty");
         }
         if (aggregate == null) {
             throw new IllegalArgumentException("Aggregate cannot be null");
         }
-        
+
         try {
             Field field = aggregate.getClass().getDeclaredField(fieldName);
             field.setAccessible(true);
@@ -57,5 +59,5 @@ public class ReflectionUtils {
             throw new IllegalArgumentException("Error writing to field: " + fieldName, e);
         }
     }
-    
+
 }

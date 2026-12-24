@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.listener;
 
 import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
@@ -16,7 +20,6 @@ import org.springframework.transaction.event.TransactionalEventListener;
 public class UserRegistrationListener {
 
     private final CustomerUserRepository customerUserRepository;
-
 
     /**
      * 监听用户注册事件，并在当前事务正式提交之前执行该方法。

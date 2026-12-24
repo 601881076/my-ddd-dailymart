@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.ddd.manager;
 
 import com.google.common.base.Equivalence;
@@ -41,8 +45,7 @@ public final class UnitOfWork implements AutoCloseable {
      * @param <ID> 聚合标识类型
      * @return 已登记删除或查无数据时返回 null
      */
-    <T extends Aggregate<ID>, ID extends Identifier<?>> T find(
-            AggregateRepositorySupport<T, ID> repository, ID id) {
+    <T extends Aggregate<ID>, ID extends Identifier<?>> T find(AggregateRepositorySupport<T, ID> repository, ID id) {
         checkOpen();
         Key key = new Key(Equivalence.identity().wrap(repository), Objects.requireNonNull(id));
         Change change = changes.get(key);
@@ -68,8 +71,7 @@ public final class UnitOfWork implements AutoCloseable {
      * @param <ID> 聚合标识类型
      * @throws IllegalStateException 快照创建失败或标识已被其他实例占用
      */
-    <T extends Aggregate<ID>, ID extends Identifier<?>> void attach(
-            AggregateRepositorySupport<T, ID> repository, T aggregate) {
+    <T extends Aggregate<ID>, ID extends Identifier<?>> void attach(AggregateRepositorySupport<T, ID> repository, T aggregate) {
         Objects.requireNonNull(aggregate.getId(), "建立快照需要聚合标识");
         Key key = keyOf(repository, aggregate);
         if (changes.containsKey(key)) {
@@ -94,8 +96,7 @@ public final class UnitOfWork implements AutoCloseable {
      * @param <ID> 聚合标识类型
      * @throws IllegalStateException 已有聚合缺少原始快照或已登记删除
      */
-    <T extends Aggregate<ID>, ID extends Identifier<?>> void save(
-            AggregateRepositorySupport<T, ID> repository, T aggregate) {
+    <T extends Aggregate<ID>, ID extends Identifier<?>> void save(AggregateRepositorySupport<T, ID> repository, T aggregate) {
         Key key = keyOf(repository, aggregate);
         if (aggregate.getId() != null) {
             requireTracked(key);
@@ -112,8 +113,7 @@ public final class UnitOfWork implements AutoCloseable {
      * @param <T> 聚合根类型
      * @param <ID> 聚合标识类型
      */
-    <T extends Aggregate<ID>, ID extends Identifier<?>> void remove(
-            AggregateRepositorySupport<T, ID> repository, T aggregate) {
+    <T extends Aggregate<ID>, ID extends Identifier<?>> void remove(AggregateRepositorySupport<T, ID> repository, T aggregate) {
         Key key = keyOf(repository, aggregate);
         if (aggregate.getId() == null) {
             changes.remove(key);

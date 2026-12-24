@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.interfaces.controller;
 
 import com.dailymart.module.customer.application.dto.UserLoginDTO;
@@ -37,14 +41,9 @@ public class CustomerController {
      * @return 用户注册信息
      */
     @PostMapping("/api/customer/register")
-    @Parameters(value = {
-            @Parameter(name = "loginType", description = "登录类型", example = "USERNAME_PASSWORD"),
-            @Parameter(name = "userName", description = "用户账号"),
-            @Parameter(name = "phone", description = "手机号码"),
-            @Parameter(name = "smsCode", description = "短信验证码"),
-            @Parameter(name = "email", description = "邮箱"),
-            @Parameter(name = "emailCode", description = "邮箱验证码")
-    })
+    @Parameters(value = {@Parameter(name = "loginType", description = "登录类型", example = "USERNAME_PASSWORD"), @Parameter(name = "userName", description = "用户账号"),
+            @Parameter(name = "phone", description = "手机号码"), @Parameter(name = "smsCode", description = "短信验证码"), @Parameter(name = "email", description = "邮箱"),
+            @Parameter(name = "emailCode", description = "邮箱验证码")})
     @Operation(summary = "用户注册")
     public UserRegistrationDTO register(@RequestBody UserRegistrationDTO customerDTO) {
         return customerUserService.register(customerDTO);

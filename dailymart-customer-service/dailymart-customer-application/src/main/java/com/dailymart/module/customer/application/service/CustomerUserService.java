@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.dailymart.module.customer.application.service;
 
 import com.dailymart.module.customer.application.assembler.CustomerUserAssembler;
@@ -47,13 +51,9 @@ public class CustomerUserService {
      * @return 用户信息
      */
     public UserLoginResp login(UserLoginDTO userLoginDTO) {
-        return providers.stream()
-                .filter(provider -> provider.supports(userLoginDTO.getLoginType()))
-                .findFirst()
-                .map(provider -> provider.login(userLoginDTO))
+        return providers.stream().filter(provider -> provider.supports(userLoginDTO.getLoginType())).findFirst().map(provider -> provider.login(userLoginDTO))
                 .orElseThrow(() -> new IllegalArgumentException("Unsupported login method :" + userLoginDTO.getClass().getName()));
     }
-
 
     /**
      * 用户注册
@@ -64,18 +64,13 @@ public class CustomerUserService {
     @Transactional(rollbackFor = Exception.class)
     public UserRegistrationDTO register(UserRegistrationDTO userRegistrationDTO) {
         // 校验用户是否存在
-        boolean exists = existsByUserNameOrEmailOrTelephone(userRegistrationDTO.getUserName(),
-                userRegistrationDTO.getEmail(), userRegistrationDTO.getPhone());
+        boolean exists = existsByUserNameOrEmailOrTelephone(userRegistrationDTO.getUserName(), userRegistrationDTO.getEmail(), userRegistrationDTO.getPhone());
         if (exists) {
             throw new RuntimeException("User already exists");
         }
 
-        CustomerUser customerUser = CustomerUser.builder()
-                .userName(new CustomerUserName(userRegistrationDTO.getUserName()))
-                .phone(new CustomerUserPhone(userRegistrationDTO.getPhone()))
-                .email(new CustomerUserEmail(userRegistrationDTO.getEmail()))
-                .password(CustomerUserPassword.fromPlainText(userRegistrationDTO.getPassword()))
-                .build();
+        CustomerUser customerUser = CustomerUser.builder().userName(new CustomerUserName(userRegistrationDTO.getUserName())).phone(new CustomerUserPhone(userRegistrationDTO.getPhone()))
+                .email(new CustomerUserEmail(userRegistrationDTO.getEmail())).password(CustomerUserPassword.fromPlainText(userRegistrationDTO.getPassword())).build();
 
         CustomerUser registerUser = customerUserRepository.save(customerUser);
 

@@ -1,4 +1,8 @@
 /*
+ * DailyMart
+ */
+
+/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -19,7 +23,6 @@
 
 package com.yitan.dailymart.springboot.starter.ddd.util;
 
-
 import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 
 import java.io.*;
@@ -28,7 +31,7 @@ import java.io.*;
  * 深度拷贝工具类 给聚合打快照
  */
 public class SnapshotUtils {
-    
+
     /**
      * Creates a deep copy of the given aggregate object.
      *
@@ -43,7 +46,7 @@ public class SnapshotUtils {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         ObjectOutputStream oos = new ObjectOutputStream(bos);
         oos.writeObject(aggregate);
-        
+
         ByteArrayInputStream bis = new ByteArrayInputStream(bos.toByteArray());
         ObjectInputStream ois = new ObjectInputStream(bis);
         return (T) ois.readObject();

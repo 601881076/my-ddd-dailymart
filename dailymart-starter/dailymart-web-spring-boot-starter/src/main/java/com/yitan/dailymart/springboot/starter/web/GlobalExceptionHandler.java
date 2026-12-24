@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.springboot.starter.web;
 
 import cn.hutool.core.collection.CollectionUtil;
@@ -32,9 +36,7 @@ public class GlobalExceptionHandler {
     public Result<Void> handleValidException(HttpServletRequest request, MethodArgumentNotValidException ex) {
         BindingResult bindingResult = ex.getBindingResult();
         FieldError firstFieldError = CollectionUtil.getFirst(bindingResult.getFieldErrors());
-        String exceptionStr = Optional.ofNullable(firstFieldError)
-                .map(FieldError::getDefaultMessage)
-                .orElse(StrUtil.EMPTY);
+        String exceptionStr = Optional.ofNullable(firstFieldError).map(FieldError::getDefaultMessage).orElse(StrUtil.EMPTY);
         log.error("[{}] {} [ex] {}", request.getMethod(), getUrl(request), exceptionStr);
         return ResultHelper.fail(ErrorCode.CLIENT_ERROR, exceptionStr);
     }
@@ -61,6 +63,3 @@ public class GlobalExceptionHandler {
         return request.getRequestURL().toString() + "?" + request.getQueryString();
     }
 }
-
-
-
