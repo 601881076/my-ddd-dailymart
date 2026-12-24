@@ -1,8 +1,5 @@
 /*
  * DailyMart
- */
-
-/*
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录

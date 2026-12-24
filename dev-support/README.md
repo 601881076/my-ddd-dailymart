@@ -15,4 +15,4 @@ mvn verify
 
 只处理单个模块时，可执行 `mvn -pl :dailymart-customer-domain spotless:apply`。
 
-格式规则见 [Eclipse Formatter 配置](dailymart_spotless_formatter.xml)。[文件头模板](license-header) 末尾的空行用于分隔文件头和正文。已有的版权声明保留在项目文件头下方。
+格式规则见 [Eclipse Formatter 配置](dailymart_spotless_formatter.xml)。已有多行 `/* ... */` 文件头时，Spotless 在原注释首行添加 `DailyMart`，保留原文。没有文件头时使用[文件头模板](license-header)。

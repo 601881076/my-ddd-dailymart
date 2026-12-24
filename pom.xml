@@ -197,9 +197,15 @@
                         </eclipse>
                         <licenseHeader>
                             <file>${maven.multiModuleProjectDirectory}/dev-support/license-header</file>
-                            <!-- 保留已有版权声明，兼容没有 package 声明的测试类。 -->
-                            <delimiter>(?:package |import |/\*(?=[^/]*Copyright))</delimiter>
+                            <!-- 只替换独立的 DailyMart 模板，保留原有注释。 -->
+                            <delimiter>(?:package |import |//|/\*(?!\n \* DailyMart\n \*/))</delimiter>
                         </licenseHeader>
+                        <!-- 已有多行文件头时，只在原注释内保留一行项目名。 -->
+                        <replaceRegex>
+                            <name>mergeDailyMartHeader</name>
+                            <searchRegex>\A(/\*\n \* DailyMart\n) \*/\n\n/\*\n(?: \* DailyMart\n)?</searchRegex>
+                            <replacement>$1</replacement>
+                        </replaceRegex>
                     </java>
                 </configuration>
                 <executions>
