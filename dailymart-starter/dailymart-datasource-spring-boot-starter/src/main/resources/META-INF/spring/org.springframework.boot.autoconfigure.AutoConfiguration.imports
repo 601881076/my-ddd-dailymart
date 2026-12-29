@@ -1,0 +1,2 @@
+com.yitan.dailymart.springboot.starter.datasource.configuration.DailyMartDsAutoConfiguration
+com.yitan.dailymart.springboot.starter.datasource.configuration.DailyMartMapperScanConfiguration
