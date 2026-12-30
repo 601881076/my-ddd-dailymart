@@ -29,21 +29,13 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <spring-boot.version>3.0.2</spring-boot.version>
-        <spring-cloud-alibaba.version>2022.0.0.0</spring-cloud-alibaba.version>
         <spring-cloud.version>2022.0.0</spring-cloud.version>
-        <dubbo.version>3.3.0</dubbo.version>
-        <hutool.version>5.8.26</hutool.version>
-        <redisson.version>3.17.1</redisson.version>
-        <guava.version>31.1-jre</guava.version>
-        <caffeine.version>2.9.3</caffeine.version>
-        <mybatis-plus.version>3.5.5</mybatis-plus.version>
-        <mysql.version>8.0.28</mysql.version>
-        <lombok.version>1.18.36</lombok.version>
+        <spring-cloud-alibaba.version>2022.0.0.0</spring-cloud-alibaba.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- DailyMart common dependency versions -->
+            <!-- 1. 优先导入项目自定义 BOM，确保其中的依赖版本可覆盖下方官方 BOM 默认版本 -->
             <dependency>
                 <groupId>com.yitan</groupId>
                 <artifactId>dailymart-dependencies</artifactId>
@@ -52,6 +44,7 @@
                 <scope>import</scope>
             </dependency>
 
+            <!-- 2. 官方框架底座 BOM -->
             <!-- Spring Cloud -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
@@ -61,16 +54,7 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- Spring Boot-->
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-dependencies</artifactId>
-                <version>${spring-boot.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
-            <!-- Spring Alibaba -->
+            <!-- Spring Cloud Alibaba -->
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-dependencies</artifactId>
@@ -79,62 +63,14 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- Rocketmq 注意需要引入JSAPI来加入RocketMQ的配置文件 -->
+            <!-- Spring Boot -->
             <dependency>
-                <groupId>org.apache.rocketmq</groupId>
-                <artifactId>rocketmq-spring-boot-starter</artifactId>
-                <version>2.3.3</version>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
-
-            <!-- hutool 工具类 -->
-            <dependency>
-                <groupId>cn.hutool</groupId>
-                <artifactId>hutool-all</artifactId>
-                <version>5.8.26</version>
-            </dependency>
-
-            <!--redisson-->
-            <dependency>
-                <groupId>org.redisson</groupId>
-                <artifactId>redisson-spring-boot-starter</artifactId>
-                <version>${redisson.version}</version>
-            </dependency>
-
-            <!-- guava -->
-            <dependency>
-                <groupId>com.google.guava</groupId>
-                <artifactId>guava</artifactId>
-                <version>${guava.version}</version>
-            </dependency>
-
-            <!-- caffeine 缓存组件 -->
-            <dependency>
-                <groupId>com.github.ben-manes.caffeine</groupId>
-                <artifactId>caffeine</artifactId>
-                <version>${caffeine.version}</version>
-            </dependency>
-
-            <!-- mybatis Plus -->
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-                <version>${mybatis-plus.version}</version>
-            </dependency>
-
-            <!-- mysql -->
-            <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>${mysql.version}</version>
-            </dependency>
-
-            <!--lombok 用来简化实体类-->
-            <dependency>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok</artifactId>
-                <version>${lombok.version}</version>
-            </dependency>
-
         </dependencies>
     </dependencyManagement>
 
