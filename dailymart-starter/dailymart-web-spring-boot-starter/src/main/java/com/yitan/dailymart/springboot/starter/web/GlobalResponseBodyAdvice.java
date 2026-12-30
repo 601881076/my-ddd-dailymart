@@ -32,12 +32,21 @@ public class GlobalResponseBodyAdvice implements ResponseBodyAdvice<Object> {
     @Autowired
     private ObjectMapper objectMapper;
 
-    // 此处可以通过判断决定哪些响应需要包装
+    /**
+     * 此处可以通过判断决定哪些响应需要包装,有两种办法
+     * 1. 指定需要返回的接口，就DailyMart而言，接口项目包的地址前缀都是 com.jianzh5.dailymart
+     * 2. 如果返回的接口类型是springdoc的，则不转换，returnType.getDeclaringClass().getName().contains("springdoc")
+     */
     @Override
     public boolean supports(MethodParameter returnType, Class<? extends HttpMessageConverter<?>> converterType) {
-        log.info(returnType.toString());
-        log.info(converterType.toString());
-        return true;
+
+        // boolean supports = returnType.getContainingClass().getPackage().getName().startsWith("com.jianzh5.dailymart");
+        // return supports;
+
+        log.info("supports package:{}", returnType.getDeclaringClass().getName());
+        boolean supports = returnType.getDeclaringClass().getName().contains("springdoc");
+        return !supports;
+
     }
 
     @SneakyThrows

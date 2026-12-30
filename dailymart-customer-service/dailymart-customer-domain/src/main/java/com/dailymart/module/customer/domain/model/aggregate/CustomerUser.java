@@ -13,7 +13,6 @@ import com.dailymart.module.customer.domain.model.entity.PointsRecord;
 import com.dailymart.module.customer.domain.model.valueobject.Points;
 import com.dailymart.module.customer.domain.model.valueobject.UserId;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
@@ -31,31 +30,49 @@ import java.util.List;
 @Builder
 public class CustomerUser implements Aggregate<UserId> {
 
-    @Schema(description = "用户ID")
+    /**
+     * 用户ID
+     */
     private UserId id;
 
-    @Schema(description = "用户名称")
+    /**
+     * 用户名称
+     */
     private CustomerUserName userName;
 
-    @Schema(description = "用户密码")
+    /**
+     * 用户密码
+     */
     private CustomerUserPassword password;
 
-    @Schema(description = "用户邮箱")
+    /**
+     * 用户邮箱
+     */
     private CustomerUserEmail email;
 
-    @Schema(description = "用户手机号")
+    /**
+     * 用户手机号
+     */
     private CustomerUserPhone phone;
 
-    @Schema(description = "用户积分")
+    /**
+     * 用户积分
+     */
     private Points points;
 
-    @Schema(description = "用户默认地址")
+    /**
+     * 用户默认地址
+     */
     private DeliveryAddress deliveryAddress;
 
-    @Schema(description = "收货列表")
+    /**
+     * 收货列表
+     */
     private List<DeliveryAddress> deliveryAddresses;
 
-    @Schema(description = "用户积分记录")
+    /**
+     * 用户积分记录
+     */
     private List<PointsRecord> pointsRecords;
 
     /**

@@ -21,14 +21,14 @@
 package com.yitan.dailymart.springboot.starter.common.configuration;
 
 import com.yitan.dailymart.springboot.starter.common.spring.DailyMartApplicationContextAware;
-import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 
 /**
  * 自动装配器
  */
-@SpringBootConfiguration
+@AutoConfiguration
 public class BaseAutoConfiguration {
 
     // @Bean

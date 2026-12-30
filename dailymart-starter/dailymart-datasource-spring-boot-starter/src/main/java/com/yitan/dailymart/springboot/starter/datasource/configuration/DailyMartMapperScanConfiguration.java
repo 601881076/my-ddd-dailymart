@@ -40,7 +40,7 @@ public class DailyMartMapperScanConfiguration {
     @Bean
     public MapperScannerConfigurer mapperScannerConfigurer() {
         MapperScannerConfigurer scannerConfigurer = new MapperScannerConfigurer();
-        scannerConfigurer.setBasePackage("com.jianzh5.dailymart.module.*.infrastructure.dao.mapper"); // 替换成您的 Mapper 接口所在的包名
+        scannerConfigurer.setBasePackage("com.yitan.dailymart.module.*.infrastructure.dao.mapper"); // 替换成您的 Mapper 接口所在的包名
         return scannerConfigurer;
     }
 

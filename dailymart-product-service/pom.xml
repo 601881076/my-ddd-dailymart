@@ -9,21 +9,24 @@
     </parent>
 
     <artifactId>dailymart-product-service</artifactId>
-    <packaging>jar</packaging>
+    <packaging>pom</packaging>
+
 
     <name>dailymart-product-service</name>
     <url>http://maven.apache.org</url>
 
+    <modules>
+        <module>dailymart-product-application</module>
+        <module>dailymart-product-domain</module>
+        <module>dailymart-product-infrastrucure</module>
+        <module>dailymart-product-interface</module>
+    </modules>
+
     <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <version>${revision}</version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>3.8.1</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
 </project>

@@ -4,7 +4,6 @@
 
 package com.dailymart.module.customer.domain.model.valueobject;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -18,6 +17,8 @@ import java.io.Serializable;
 @Data
 public class Points implements Serializable {
 
-    @Schema(description = "积分值")
+    /**
+     * 积分值
+     */
     private final int value;
 }

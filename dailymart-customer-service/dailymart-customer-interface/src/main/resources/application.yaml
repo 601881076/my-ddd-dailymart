@@ -13,15 +13,10 @@ spring:
     url: "jdbc:mysql://rm-bp19m33p3ojxso21z1o.mysql.rds.aliyuncs.com:3306/my_test?useSSL=false&serverTimezone=UTC&characterEncoding=utf8"
     username: tst_test_manager
     password: TST_MANAGER@0609
-#  cloud:
-#    nacos:
-#      discovery:
-#        group: CLOUD-DDD
-#        server-addr: 10.7.204.95:30848
 
-
+--- # 文档配置
 springdoc:
-  apiDocs:
+  api-docs:
     enabled: true
 knife4j:
   enable: true
@@ -33,3 +28,14 @@ dailymart:
     title: "DDD微服务商城"
     description: "C端用户模块"
     version: "V1.0"
+
+--- # nacos
+spring:
+  cloud:
+    nacos:
+      username: nacos
+      password: U6uu9TWm
+      discovery:
+        server-addr: 47.115.218.223:8848
+        namespace: dev
+        group: CLOUD-DDD

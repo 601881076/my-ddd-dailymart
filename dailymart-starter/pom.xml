@@ -9,7 +9,6 @@
     </parent>
 
     <artifactId>dailymart-starter</artifactId>
-    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <modules>
@@ -18,6 +17,8 @@
         <module>dailymart-datasource-spring-boot-starter</module>
         <module>dailymart-web-spring-boot-starter</module>
         <module>dailymart-framework-core</module>
+        <module>dailymart-openfeign-spring-boot-starter</module>
+        <module>dailymart-doc-spring-boot-starter</module>
     </modules>
 
     <name>dailymart-starter</name>
