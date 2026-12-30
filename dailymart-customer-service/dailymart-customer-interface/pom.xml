@@ -26,6 +26,12 @@
 
         <dependency>
             <groupId>com.yitan</groupId>
+            <artifactId>dailymart-customer-infrastructure</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.yitan</groupId>
             <artifactId>dailymart-web-spring-boot-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
