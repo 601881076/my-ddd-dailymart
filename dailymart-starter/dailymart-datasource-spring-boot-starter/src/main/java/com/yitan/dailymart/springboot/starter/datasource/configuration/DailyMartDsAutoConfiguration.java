@@ -30,7 +30,7 @@ import com.yitan.dailymart.springboot.starter.datasource.intecept.SlowSqlInterce
 import jakarta.annotation.Resource;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
-import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -42,7 +42,7 @@ import org.springframework.context.annotation.Bean;
  * @author Jam
  * @date 2023/8/16 9:51
  */
-@SpringBootConfiguration
+@AutoConfiguration
 @ConditionalOnClass({SqlSessionFactory.class, SqlSessionFactoryBean.class})
 @EnableConfigurationProperties(SlowSQLProperties.class)
 public class DailyMartDsAutoConfiguration {

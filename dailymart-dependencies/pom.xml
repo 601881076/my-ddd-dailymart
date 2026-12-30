@@ -76,6 +76,12 @@
                 <artifactId>dailymart-doc-spring-boot-starter</artifactId>
                 <version>${revision}</version>
             </dependency>
+
+            <dependency>
+                <groupId>com.yitan</groupId>
+                <artifactId>dailymart-datasource-spring-boot-starter</artifactId>
+                <version>${revision}</version>
+            </dependency>
             <!--  Internal dependencies end -->
 
             <dependency>

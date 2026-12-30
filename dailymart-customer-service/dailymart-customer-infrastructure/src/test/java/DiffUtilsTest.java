@@ -18,9 +18,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import com.dailymart.module.customer.domain.model.aggregate.CustomerUser;
-import com.dailymart.module.customer.domain.model.valueobject.Points;
-import com.dailymart.module.customer.domain.model.valueobject.UserId;
+import com.yitan.dailymart.module.customer.domain.model.aggregate.CustomerUser;
+import com.yitan.dailymart.module.customer.domain.model.valueobject.Points;
+import com.yitan.dailymart.module.customer.domain.model.valueobject.UserId;
 import com.yitan.dailymart.springboot.starter.ddd.diff.EntityDiff;
 import com.yitan.dailymart.springboot.starter.ddd.util.DiffUtils;
 import com.yitan.dailymart.springboot.starter.ddd.util.SnapshotUtils;

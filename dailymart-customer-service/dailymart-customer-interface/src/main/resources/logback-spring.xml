@@ -47,7 +47,7 @@
 	</appender>
 
 	<!-- 项目自身模块日志级别控制 -->
-	<logger name="com.dailymart" level="info" />
+	<logger name="com.yitan.dailymart" level="info" />
 	<!-- Spring框架日志级别控制，减少Spring框架本身的日志输出 -->
 	<logger name="org.springframework" level="warn" />
 

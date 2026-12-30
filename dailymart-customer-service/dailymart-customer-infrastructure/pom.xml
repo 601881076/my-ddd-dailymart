@@ -25,13 +25,14 @@
         </dependency>
 
         <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-customer-application</artifactId>
+            <version>${project.version}</version>
         </dependency>
+
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <scope>runtime</scope>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-datasource-spring-boot-starter</artifactId>
         </dependency>
 
         <dependency>

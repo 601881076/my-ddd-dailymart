@@ -18,9 +18,15 @@
     </properties>
 
     <dependencies>
+
         <dependency>
             <groupId>com.yitan</groupId>
             <artifactId>dailymart-web-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-doc-spring-boot-starter</artifactId>
         </dependency>
 
     </dependencies>

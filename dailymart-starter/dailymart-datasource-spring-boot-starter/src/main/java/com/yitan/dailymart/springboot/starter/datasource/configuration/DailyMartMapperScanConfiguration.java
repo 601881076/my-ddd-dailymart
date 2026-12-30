@@ -21,7 +21,7 @@
 package com.yitan.dailymart.springboot.starter.datasource.configuration;
 
 import org.mybatis.spring.mapper.MapperScannerConfigurer;
-import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 
 /**
@@ -30,7 +30,7 @@ import org.springframework.context.annotation.Bean;
  * @author Jam
  * @date 2023/8/16 9:51
  */
-@SpringBootConfiguration
+@AutoConfiguration
 public class DailyMartMapperScanConfiguration {
 
     /**
