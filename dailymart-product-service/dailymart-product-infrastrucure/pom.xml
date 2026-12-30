@@ -10,6 +10,7 @@
     </parent>
 
     <artifactId>dailymart-product-infrastrucure</artifactId>
+    <packaging>jar</packaging>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -21,6 +22,12 @@
         <dependency>
             <groupId>com.yitan</groupId>
             <artifactId>dailymart-datasource-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-product-domain</artifactId>
+            <version>${project.version}</version>
         </dependency>
     </dependencies>
 </project>
