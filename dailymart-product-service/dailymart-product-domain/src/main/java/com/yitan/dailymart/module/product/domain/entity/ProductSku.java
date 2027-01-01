@@ -17,61 +17,52 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.yitan.dailymart.module.porduct.domain.entity;
+package com.yitan.dailymart.module.product.domain.entity;
 
-import com.jianzh5.dailymart.module.product.domain.valueobject.ProductId;
-import com.jianzh5.dailymart.springboot.starter.ddd.marker.Entity;
+import com.yitan.dailymart.module.product.domain.valueobject.SkuId;
+import com.yitan.dailymart.springboot.starter.ddd.marker.Entity;
 import lombok.Data;
+
+import java.io.Serial;
+import java.math.BigDecimal;
 
 /**
  * Description:
- * 商品Spu实体
+ * Sku 实体需要实现
  * @author Jam
  * @date 2023/8/23 11:07
  */
 @Data
-public class ProductSpu implements Entity<ProductId> {
+public class ProductSku implements Entity<SkuId> {
     
-    private ProductId id;
+    @Serial
+    private static final long serialVersionUID = -1236756395125754889L;
     
+    private SkuId id;
+    
+    /** 商品id */
+    private Long productId;
+    
+    /**原始价格 */
+    private BigDecimal originPrice;
+    
+    /**折扣价格**/
+    private BigDecimal discountPrice;
+    
+    /** 剩余库存 */
+    private Integer stockCount;
     /**
-     * 商品类型id
+     * 锁定库存
      */
-    private Long categoryId;
+    private Integer lockStockCount;
     
-    /**
-     * 商品品牌id
-     */
-    private Long brandId;
+    /**销售数量**/
+    private Integer saleStockCount;
     
-    /**
-     * 商品名称
-     */
-    private String productName;
-    
-    /** 商品名称 */
-    private String productModel;
-    
-    /** 商品详情 */
-    private String productDetail;
-    
-    /**
-     * 商品主图
-     */
+    /**图片 */
     private String picUrl;
     
-    /**
-     * 单位
-     */
-    private String unit;
+    /**详情**/
+    private String skuDetail;
     
-    /**
-     * 发布状态 0：发布 1：未发布
-     */
-    private Integer saleStatus;
-    
-    /**
-     * 推荐状态 0：推荐 1：非推荐
-     */
-    private Integer recommendStatus;
 }

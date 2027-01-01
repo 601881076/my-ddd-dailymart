@@ -17,7 +17,7 @@
     <modules>
         <module>dailymart-product-application</module>
         <module>dailymart-product-domain</module>
-        <module>dailymart-product-infrastrucure</module>
+        <module>dailymart-product-infrastructure</module>
         <module>dailymart-product-interface</module>
     </modules>
 

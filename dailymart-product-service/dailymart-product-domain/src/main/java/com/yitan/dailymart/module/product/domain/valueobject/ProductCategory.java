@@ -17,7 +17,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.yitan.dailymart.module.porduct.domain.valueobject;
+package com.yitan.dailymart.module.product.domain.valueobject;
 
 import lombok.Data;
 

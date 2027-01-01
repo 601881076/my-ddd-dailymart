@@ -17,8 +17,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.yitan.dailymart.module.porduct.domain.valueobject;
-
+package com.yitan.dailymart.module.product.domain.valueobject;
 
 import com.google.common.base.Objects;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
@@ -26,15 +25,18 @@ import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
 import java.io.Serial;
 
 /**
- *
+ * Description:
+ * Sku的Id
+ * @author Jam
+ * @date 2023/8/23 15:34
  */
-public class ProductId implements Identifier<Long> {
+public class SkuId implements Identifier<Long> {
     
     @Serial
-    private static final long serialVersionUID = -1860472005565296644L;
+    private static final long serialVersionUID = -2155135195889093223L;
     private final Long id;
     
-    public ProductId(Long id) {
+    public SkuId(Long id) {
         this.id = id;
     }
     
@@ -44,17 +46,12 @@ public class ProductId implements Identifier<Long> {
     }
     
     @Override
-    public String toString() {
-        return id.toString();
-    }
-    
-    @Override
     public boolean equals(Object o) {
         if (this == o)
             return true;
-        if (!(o instanceof ProductId productId))
+        if (!(o instanceof SkuId skuId))
             return false;
-        return Objects.equal(id, productId.id);
+        return Objects.equal(id, skuId.id);
     }
     
     @Override

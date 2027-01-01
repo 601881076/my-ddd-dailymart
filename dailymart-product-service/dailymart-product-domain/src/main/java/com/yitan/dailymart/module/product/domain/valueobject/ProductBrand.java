@@ -17,45 +17,31 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.yitan.dailymart.module.porduct.domain.valueobject;
+package com.yitan.dailymart.module.product.domain.valueobject;
 
-import com.google.common.base.Objects;
-import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
-
-import java.io.Serial;
+import lombok.Data;
 
 /**
  * Description:
- * Sku的Id
+ *  商品品牌
  * @author Jam
- * @date 2023/8/23 15:34
+ * @date 2023/8/23 11:06
  */
-public class SkuId implements Identifier<Long> {
+@Data
+public class ProductBrand {
     
-    @Serial
-    private static final long serialVersionUID = -2155135195889093223L;
-    private final Long id;
+    /**品牌中文名称**/
+    private String brandCnName;
     
-    public SkuId(Long id) {
-        this.id = id;
-    }
+    /**品牌英文名称**/
+    private String brandEnName;
     
-    @Override
-    public Long getValue() {
-        return id;
-    }
+    /**品牌故事**/
+    private String brandStory;
     
-    @Override
-    public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof SkuId skuId))
-            return false;
-        return Objects.equal(id, skuId.id);
-    }
+    /**品牌Logo**/
+    private String logoUrl;
     
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
-    }
+    /**品牌显示顺序**/
+    private Integer displayOrder;
 }

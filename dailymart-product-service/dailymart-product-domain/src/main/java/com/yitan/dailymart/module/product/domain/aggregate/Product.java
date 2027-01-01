@@ -1,10 +1,10 @@
-package com.yitan.dailymart.module.porduct.domain.aggregate;
+package com.yitan.dailymart.module.product.domain.aggregate;
 
-import com.yitan.dailymart.module.porduct.domain.entity.ProductSku;
-import com.yitan.dailymart.module.porduct.domain.entity.ProductSpu;
-import com.yitan.dailymart.module.porduct.domain.valueobject.ProductBrand;
-import com.yitan.dailymart.module.porduct.domain.valueobject.ProductCategory;
-import com.yitan.dailymart.module.porduct.domain.valueobject.ProductId;
+import com.yitan.dailymart.module.product.domain.entity.ProductSku;
+import com.yitan.dailymart.module.product.domain.entity.ProductSpu;
+import com.yitan.dailymart.module.product.domain.valueobject.ProductBrand;
+import com.yitan.dailymart.module.product.domain.valueobject.ProductCategory;
+import com.yitan.dailymart.module.product.domain.valueobject.ProductId;
 import lombok.Builder;
 import lombok.Data;
 

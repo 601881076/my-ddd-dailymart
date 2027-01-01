@@ -1,6 +1,11 @@
 package com.yitan.dailymart.module.product.application.service;
 
+import com.yitan.dailymart.module.product.application.assembler.ProductAssembler;
+import com.yitan.dailymart.module.product.domain.aggregate.Product;
+import com.yitan.dailymart.module.product.domain.repository.ProductRepository;
 import com.yitan.dailymart.module.product.application.dto.ProductDetailDTO;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
@@ -10,7 +15,11 @@ import org.springframework.stereotype.Service;
  * Version 1.0
  **/
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class ProductQueryService {
+    private final ProductRepository productRepository;
+    private final ProductAssembler productAssembler;
 
     /**
      * 根据 spuId 查询商品信息
