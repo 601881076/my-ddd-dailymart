@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.module.product.domain.aggregate;
 
 import com.yitan.dailymart.module.product.domain.entity.ProductSku;

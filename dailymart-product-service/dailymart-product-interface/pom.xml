@@ -27,7 +27,7 @@
         </dependency>
         <dependency>
             <groupId>com.yitan</groupId>
-            <artifactId>dailymart-product-infrastrucure</artifactId>
+            <artifactId>dailymart-product-infrastructure</artifactId>
             <version>${project.version}</version>
         </dependency>
 

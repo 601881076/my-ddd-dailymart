@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.module.product.domain.repository;
 
 import com.yitan.dailymart.module.product.domain.aggregate.Product;

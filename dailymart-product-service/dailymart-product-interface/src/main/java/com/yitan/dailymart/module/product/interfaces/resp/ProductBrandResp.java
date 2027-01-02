@@ -1,3 +1,7 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.module.product.interfaces.resp;
 
 import io.swagger.v3.oas.annotations.media.Schema;

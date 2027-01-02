@@ -9,7 +9,7 @@
         <version>${revision}</version>
     </parent>
 
-    <artifactId>dailymart-product-infrastrucure</artifactId>
+    <artifactId>dailymart-product-infrastructure</artifactId>
     <packaging>jar</packaging>
 
     <properties>
@@ -28,6 +28,11 @@
             <groupId>com.yitan</groupId>
             <artifactId>dailymart-product-domain</artifactId>
             <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
         </dependency>
     </dependencies>
 </project>

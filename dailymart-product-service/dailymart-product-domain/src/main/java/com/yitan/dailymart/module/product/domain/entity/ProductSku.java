@@ -1,4 +1,5 @@
 /*
+ * DailyMart
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -34,35 +35,35 @@ import java.math.BigDecimal;
  */
 @Data
 public class ProductSku implements Entity<SkuId> {
-    
+
     @Serial
     private static final long serialVersionUID = -1236756395125754889L;
-    
+
     private SkuId id;
-    
+
     /** 商品id */
     private Long productId;
-    
+
     /**原始价格 */
     private BigDecimal originPrice;
-    
+
     /**折扣价格**/
     private BigDecimal discountPrice;
-    
+
     /** 剩余库存 */
     private Integer stockCount;
     /**
      * 锁定库存
      */
     private Integer lockStockCount;
-    
+
     /**销售数量**/
     private Integer saleStockCount;
-    
+
     /**图片 */
     private String picUrl;
-    
+
     /**详情**/
     private String skuDetail;
-    
+
 }

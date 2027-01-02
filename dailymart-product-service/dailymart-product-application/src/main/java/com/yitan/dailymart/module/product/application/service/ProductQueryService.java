@@ -1,6 +1,10 @@
+/*
+ * DailyMart
+ */
+
 package com.yitan.dailymart.module.product.application.service;
 
-import com.yitan.dailymart.module.product.application.assembler.ProductAssembler;
+import com.yitan.dailymart.module.product.application.converter.ProductAssembler;
 import com.yitan.dailymart.module.product.domain.aggregate.Product;
 import com.yitan.dailymart.module.product.domain.repository.ProductRepository;
 import com.yitan.dailymart.module.product.application.dto.ProductDetailDTO;

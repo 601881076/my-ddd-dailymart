@@ -1,4 +1,5 @@
 /*
+ * DailyMart
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -29,22 +30,22 @@ import lombok.Data;
  */
 @Data
 public class ProductCategory {
-    
+
     /**分类名称**/
     private String categoryName;
-    
+
     /**父级id**/
     private Long parentId;
-    
+
     /**层级**/
     private Integer level;
-    
+
     /**图标url**/
     private String iconUrl;
-    
+
     /**排序**/
     private Integer displayOrder;
-    
+
     /**状态 0：展示 1：隐藏**/
     private Integer status;
 }

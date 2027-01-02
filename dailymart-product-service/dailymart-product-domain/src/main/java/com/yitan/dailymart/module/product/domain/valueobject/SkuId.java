@@ -1,4 +1,5 @@
 /*
+ * DailyMart
  * DailyMart is a microservice-based e-commerce project implemented
  * with Domain-Driven Design (DDD).
  * Copyright (C) 2023 Java日知录
@@ -19,10 +20,10 @@
 
 package com.yitan.dailymart.module.product.domain.valueobject;
 
-import com.google.common.base.Objects;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
 
 import java.io.Serial;
+import com.google.common.base.Objects;
 
 /**
  * Description:
@@ -31,20 +32,20 @@ import java.io.Serial;
  * @date 2023/8/23 15:34
  */
 public class SkuId implements Identifier<Long> {
-    
+
     @Serial
     private static final long serialVersionUID = -2155135195889093223L;
     private final Long id;
-    
+
     public SkuId(Long id) {
         this.id = id;
     }
-    
+
     @Override
     public Long getValue() {
         return id;
     }
-    
+
     @Override
     public boolean equals(Object o) {
         if (this == o)
@@ -53,7 +54,7 @@ public class SkuId implements Identifier<Long> {
             return false;
         return Objects.equal(id, skuId.id);
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
