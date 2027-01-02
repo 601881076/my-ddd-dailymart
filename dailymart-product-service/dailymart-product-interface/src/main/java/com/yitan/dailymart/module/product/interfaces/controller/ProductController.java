@@ -30,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductController {
     private final ProductQueryService productQueryService;
     private final ProductRespConverter productRespConverter;
+
     @Operation(summary = "查询商品详情")
     @Parameter(name = "spuId", description = "商品spuId")
     @GetMapping("/api/product/spu/{spuId}")

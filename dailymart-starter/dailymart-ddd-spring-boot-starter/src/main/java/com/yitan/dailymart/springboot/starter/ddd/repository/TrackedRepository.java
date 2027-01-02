@@ -9,12 +9,12 @@ import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
 
 /**
- * 在显式工作单元中追踪聚合。带工作单元的操作统一在提交时写入。
+ * 每次操作都需显式传入工作单元。查询时追踪聚合，提交时统一写入变更。
  *
  * @param <T> 聚合根类型
  * @param <ID> 聚合标识类型
  */
-public interface TrackedRepository<T extends Aggregate<ID>, ID extends Identifier<?>> extends Repository<T, ID> {
+public interface TrackedRepository<T extends Aggregate<ID>, ID extends Identifier<?>> {
 
     /**
      * 加载并追踪聚合，同一工作单元内重复查询返回同一实例。

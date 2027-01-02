@@ -17,4 +17,27 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-cart-application</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-cart-infrastructure</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-web-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.yitan</groupId>
+            <artifactId>dailymart-doc-spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
 </project>

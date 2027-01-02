@@ -10,9 +10,11 @@ import com.yitan.dailymart.springboot.starter.ddd.diff.ListDiff;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Entity;
 import com.yitan.dailymart.springboot.starter.ddd.marker.Identifier;
+import com.yitan.dailymart.springboot.starter.ddd.repository.Repository;
 import com.yitan.dailymart.springboot.starter.ddd.repository.TrackedRepository;
 import junit.framework.TestCase;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -220,18 +222,31 @@ public class UnitOfWorkTest extends TestCase {
     }
 
     /**
-     * 普通仓储方法立即读写，更新时重新读取比较基准。
+     * 追踪仓储和模板均不允许省略工作单元。
      */
-    public void testImmediateMethods() {
-        Cart cart = store.find(ID);
-        cart.count++;
-        store.save(cart);
-        store.save(new Cart(null));
-        store.remove(cart);
-        assertEquals(2, store.reads);
-        assertEquals(1, store.updates);
-        assertEquals(1, store.inserts);
-        assertEquals(1, store.deletes);
+    public void testTrackedRepositoryRequiresWork() {
+        assertFalse(Repository.class.isAssignableFrom(TrackedRepository.class));
+        for (Method method : AggregateRepositorySupport.class.getMethods()) {
+            if (List.of("find", "save", "remove").contains(method.getName())) {
+                assertEquals(method.toString(), 2, method.getParameterCount());
+                assertEquals(method.toString(), UnitOfWork.class, method.getParameterTypes()[1]);
+            }
+        }
+    }
+
+    /**
+     * 只读查询也复用已追踪的实例，退出时无需提交。
+     */
+    public void testReadOnlyQuery() {
+        try (UnitOfWork work = new UnitOfWork()) {
+            Cart cart = store.find(ID, work);
+            assertNotNull(cart);
+            assertSame(cart, store.find(new Id(1), work));
+        }
+        assertEquals(1, store.reads);
+        assertEquals(0, store.updates);
+        assertEquals(0, store.inserts);
+        assertEquals(0, store.deletes);
     }
 
     /**

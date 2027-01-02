@@ -20,40 +20,41 @@
 
 package com.yitan.dailymart.module.product.application.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+/**
+ * 商品 SPU 信息
+ */
 @Data
-@Schema(description = "商品Spu出参")
 public class ProductSpuDTO {
 
-    @Schema(description = "商品Spu Id")
+    /** 商品 SPU ID */
     private Long id;
 
-    @Schema(description = "商品类型id")
+    /** 商品分类 ID */
     private Long categoryId;
 
-    @Schema(description = "商品品牌id")
+    /** 商品品牌 ID */
     private Long brandId;
 
-    @Schema(description = "商品名称")
+    /** 商品名称 */
     private String productName;
 
-    @Schema(description = "商品型号")
+    /** 商品型号 */
     private String productModel;
 
-    @Schema(description = "商品详情")
+    /** 商品详情 */
     private String productDetail;
 
-    @Schema(description = "商品主图")
+    /** 商品主图 */
     private String picUrl;
 
-    @Schema(description = "计量单位")
+    /** 计量单位 */
     private String unit;
 
-    @Schema(description = "发布状态 0：发布 1：未发布")
+    /** 发布状态，0：发布，1：未发布 */
     private Integer saleStatus;
 
-    @Schema(description = "推荐状态 0：推荐 1：非推荐")
+    /** 推荐状态，0：推荐，1：非推荐 */
     private Integer recommendStatus;
 }

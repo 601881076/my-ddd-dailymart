@@ -30,7 +30,7 @@ import lombok.Getter;
 import java.util.Objects;
 
 /**
- * 无状态仓储模板。普通方法直接读写，传入工作单元的方法在提交时统一写入。
+ * 无状态追踪仓储模板。工作单元管理聚合实例和快照，子类负责加载和持久化聚合。
  *
  * @param <T> 聚合根类型
  * @param <ID> 聚合标识类型
@@ -47,49 +47,6 @@ public abstract class AggregateRepositorySupport<T extends Aggregate<ID>, ID ext
      */
     protected AggregateRepositorySupport(Class<T> targetClass) {
         this.targetClass = Objects.requireNonNull(targetClass);
-    }
-
-    /**
-     * 直接读取聚合，供无追踪查询使用。
-     *
-     * @param id 聚合标识
-     * @return 查询结果，未找到时返回 null
-     */
-    @Override
-    public T find(ID id) {
-        return onSelect(Objects.requireNonNull(id));
-    }
-
-    /**
-     * 立即保存聚合。已有聚合重新查询持久化状态作为比较基准。
-     *
-     * @param aggregate 待保存的聚合
-     * @return 已保存的聚合
-     * @throws IllegalStateException 找不到原始记录或比较失败
-     */
-    @Override
-    public T save(T aggregate) {
-        ID id = aggregate.getId();
-        if (id == null) {
-            onInsert(aggregate);
-            return aggregate;
-        }
-        T original = onSelect(id);
-        if (original == null) {
-            throw new IllegalStateException("无法找到待更新聚合的原始记录");
-        }
-        updateIfChanged(original, aggregate);
-        return aggregate;
-    }
-
-    /**
-     * 立即删除聚合。
-     *
-     * @param aggregate 待删除的聚合
-     */
-    @Override
-    public void remove(T aggregate) {
-        onDelete(aggregate);
     }
 
     /**

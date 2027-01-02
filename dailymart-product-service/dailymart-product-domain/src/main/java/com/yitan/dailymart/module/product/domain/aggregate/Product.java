@@ -9,6 +9,7 @@ import com.yitan.dailymart.module.product.domain.entity.ProductSpu;
 import com.yitan.dailymart.module.product.domain.valueobject.ProductBrand;
 import com.yitan.dailymart.module.product.domain.valueobject.ProductCategory;
 import com.yitan.dailymart.module.product.domain.valueobject.ProductId;
+import com.yitan.dailymart.springboot.starter.ddd.marker.Aggregate;
 import lombok.Builder;
 import lombok.Data;
 
@@ -24,7 +25,7 @@ import java.util.List;
  **/
 @Data
 @Builder
-public class Product {
+public class Product implements Aggregate<ProductId> {
 
     @Serial
     private static final long serialVersionUID = 6262606567316249317L;

@@ -52,7 +52,7 @@ public final class UnitOfWork implements AutoCloseable {
         if (change != null) {
             return change.deleted() ? null : repository.getTargetClass().cast(change.aggregate());
         }
-        T aggregate = repository.find(id);
+        T aggregate = repository.onSelect(id);
         if (aggregate != null) {
             if (!id.equals(aggregate.getId())) {
                 throw new IllegalStateException("查询结果的聚合标识与请求不一致");

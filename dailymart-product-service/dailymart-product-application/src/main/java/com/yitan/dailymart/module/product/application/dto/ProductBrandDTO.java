@@ -20,28 +20,26 @@
 
 package com.yitan.dailymart.module.product.application.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * 商品品牌
  */
 @Data
-@Schema(description = "商品品牌")
 public class ProductBrandDTO {
 
-    @Schema(description = "品牌中文名称")
+    /** 品牌中文名称 */
     private String brandCnName;
 
-    @Schema(description = "品牌英文名称")
+    /** 品牌英文名称 */
     private String brandEnName;
 
-    @Schema(description = "品牌故事")
+    /** 品牌故事 */
     private String brandStory;
 
-    @Schema(description = "品牌Logo地址")
+    /** 品牌 Logo 地址 */
     private String logoUrl;
 
-    @Schema(description = "品牌显示顺序")
+    /** 品牌显示顺序 */
     private Integer displayOrder;
 }

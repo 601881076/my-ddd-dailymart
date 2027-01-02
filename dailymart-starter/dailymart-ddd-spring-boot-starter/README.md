@@ -4,7 +4,7 @@
 
 在当前 DDD 框架中，**把同一个 `UnitOfWork` 传给同一个仓储**，第二次查询会拿到第一次返回的对象，能看到 100 积分。此时还没有执行更新。调用 `work.commit()` 后，框架才比较快照并调用仓储写库。数据库事务仍由应用层管理。
 
-本文对照旧版 `c9ce8bf` 和改造提交 `854b046`。改造发生在 DDD Starter 中。**当前用户注册和赠积分仍直接调用业务仓储**，文末的接入示例用于说明框架用法。
+旧版 `c9ce8bf` 用线程保存快照，`854b046` 引入了显式工作单元。现在普通仓储与追踪仓储各自独立。**用户注册和赠积分仍使用普通仓储，购物车仓储已采用追踪接口。**
 
 ## 1. 先看项目实际运行的注册流程
 
@@ -36,13 +36,22 @@ save(user) → detectChanges(user) → DiffUtils.diff(快照, 业务对象)
 - **快照和正在修改的对象是两份数据。** 旧模板每次 `find` 都调用 `onSelect`。在第一次修改尚未保存时，再查可能读到数据库里的 0 分。已有快照也不会因重复 `attach` 自动刷新。
 - **线程可以活得比业务操作更久。** 旧实现有针对单个 ID 的 `detach`，没有在操作结束时统一清理线程上下文。同一线程复用同一仓储时，下一次操作可能沿用上次的快照。旧版 `EntityDiff.isEmpty()` 还固定返回 `false`，即使无差异也可能触发更新。该判断在改造中一并修正。
 
-## 3. 新版如何确定一次操作的范围
+## 3. 如何选择仓储接口
 
-应用层创建 [UnitOfWork][work]，通过 [TrackedRepository][tracked] 的带参方法显式传递。仓储模板 [AggregateRepositorySupport][support] 负责读写，工作单元持有本次操作的实例、快照和待执行的写入。
+领域仓储接口决定是否追踪聚合。[TrackedRepository][tracked] 与 [Repository][repo] 之间没有继承关系。
+
+| 领域仓储 | 继承的接口 | 调用方式 |
+| --- | --- | --- |
+| [CustomerUserRepository][users] | `Repository` | 直接调用 `find(id)`、`save(user)`、`remove(user)`，由业务仓储实现读写 |
+| [ShoppingCartRepository][carts] | `TrackedRepository` | 调用 `find(id, work)`、`save(cart, work)`、`remove(cart, work)`，提交工作单元时执行写入 |
+
+追踪仓储的实现继承 [AggregateRepositorySupport][support]，通过受保护的 `onSelect`、`onInsert`、`onUpdate`、`onDelete` 完成持久化。模板只提供显式接收 [UnitOfWork][work] 的公共读写方法。省略 `work` 会导致编译失败。
+
+应用层为一次业务操作创建工作单元，在各次仓储调用之间传递同一个实例。工作单元保存聚合实例、快照和待执行的写入。
 
 | 操作 | 调用链与结果 |
 | --- | --- |
-| 第一次 `find(id, work)` | `work.find` 查不到登记项，调用普通 `find(id) → onSelect`。找到聚合后校验 ID，`attach` 用 [SnapshotUtils][snapshot] 深拷贝原始状态，登记更新动作 |
+| 第一次 `find(id, work)` | `work.find` 查不到登记项，直接调用 `onSelect(id)`。找到聚合后校验 ID，`attach` 用 [SnapshotUtils][snapshot] 深拷贝原始状态，登记更新动作 |
 | 再次 `find(id, work)` | 按仓储实例和 ID 命中登记项，直接返回当前对象。已登记删除时返回 `null` |
 | 修改已追踪对象 | 直接调用领域方法即可。再次 `save(user, work)` 只检查追踪状态，保留第一次的快照 |
 | `save(newUser, work)` | 无 ID 的新对象按引用登记，同一实例重复保存只插入一次。执行 `onInsert` 后才有数据库生成的 ID |
@@ -53,13 +62,24 @@ save(user) → detectChanges(user) → DiffUtils.diff(快照, 业务对象)
 
 同一工作单元可管理多个仓储。两个仓储即使都查 ID 31，也各自管理自己的对象。同一线程上创建两个工作单元，各自持有独立快照。每个工作单元限单线程使用。
 
-**调用时要留意重载。** 在新版模板里，普通 `find(id)` 不追踪，普通 `save(user)` 立即写入，已有 ID 时会重新查询原始记录再比较。即使外层已经创建了工作单元，省略 `work` 参数也不会自动加入它。
+自定义查询返回聚合根时也应接收 `work`。如果能先查到聚合 ID，就调用 `find(id, work)` 复用已追踪实例。直接对同一 ID 的另一个实例调用 `attach` 会抛出异常。
 
 ## 4. 使用示例
 
-以下片段假设 `users` 的类型为 `TrackedRepository<CustomerUser, UserId>`，实现继承 `AggregateRepositorySupport<CustomerUser, UserId>`，并提供 `onSelect`、`onInsert`、`onUpdate`、`onDelete`。当前用户仓储尚未提供这些带参方法。
+### 只读查询购物车
+
+[ShoppingCartQueryService][cartQuery] 在工作单元内加载购物车。只读操作结束时直接关闭工作单元，无需调用 `commit()`。下面示例展示如何在关闭前读取聚合数据。当前购物车的持久化方法和详情 DTO 组装仍待实现。
+
+```java
+try (UnitOfWork work = new UnitOfWork()) {
+    ShoppingCart cart = shoppingCartRepository.find(new CartId(cartId), work);
+    return cart == null ? null : cart.getTotalPrice();
+}
+```
 
 ### 查询用户后赠送积分
+
+以下用户示例假设将用户仓储改为 `TrackedRepository<CustomerUser, UserId>`，并让实现类继承 `AggregateRepositorySupport<CustomerUser, UserId>`。实际注册流程仍沿用第 1 节的普通仓储。
 
 ```java
 @Transactional(rollbackFor = Exception.class)
@@ -118,14 +138,17 @@ mvn -f dailymart-starter/dailymart-ddd-spring-boot-starter/pom.xml test
 2. `testIsolation` 和 `testCloseOnFailure` 验证仓储间、嵌套工作单元间以及异常退出后的隔离。
 3. `testNewAndDetach`、`testRemove` 和 `testRequireSnapshot` 验证新增、取消、删除和快照前提。
 4. `testCommitFailure` 验证写入失败后停止后续操作。测试使用模拟仓储，不覆盖 Spring 事务或真实数据库回滚。
+5. `testTrackedRepositoryRequiresWork` 检查追踪接口与普通接口相互独立，模板不暴露单参数读写方法。`testReadOnlyQuery` 验证只读查询复用实例，关闭时没有写入。
 
-[controller]: ../../dailymart-customer-service/dailymart-customer-interface/src/main/java/com/dailymart/module/customer/interfaces/controller/CustomerController.java
-[service]: ../../dailymart-customer-service/dailymart-customer-application/src/main/java/com/dailymart/module/customer/application/service/CustomerUserService.java
-[listener]: ../../dailymart-customer-service/dailymart-customer-application/src/main/java/com/dailymart/module/customer/application/listener/UserRegistrationListener.java
-[users]: ../../dailymart-customer-service/dailymart-customer-domain/src/main/java/com/dailymart/module/customer/domain/repository/CustomerUserRepository.java
-[customer]: ../../dailymart-customer-service/dailymart-customer-domain/src/main/java/com/dailymart/module/customer/domain/model/aggregate/CustomerUser.java
-[impl]: ../../dailymart-customer-service/dailymart-customer-infrastructure/src/main/java/com/dailymart/module/customer/infrastructure/repository/CustomerUserRepositoryImpl.java
+[controller]: ../../dailymart-customer-service/dailymart-customer-interface/src/main/java/com/yitan/dailymart/module/customer/interfaces/controller/CustomerController.java
+[service]: ../../dailymart-customer-service/dailymart-customer-application/src/main/java/com/yitan/dailymart/module/customer/application/service/CustomerUserService.java
+[listener]: ../../dailymart-customer-service/dailymart-customer-application/src/main/java/com/yitan/dailymart/module/customer/application/listener/UserRegistrationListener.java
+[users]: ../../dailymart-customer-service/dailymart-customer-domain/src/main/java/com/yitan/dailymart/module/customer/domain/repository/CustomerUserRepository.java
+[customer]: ../../dailymart-customer-service/dailymart-customer-domain/src/main/java/com/yitan/dailymart/module/customer/domain/model/aggregate/CustomerUser.java
+[impl]: ../../dailymart-customer-service/dailymart-customer-infrastructure/src/main/java/com/yitan/dailymart/module/customer/infrastructure/repository/CustomerUserRepositoryImpl.java
 [repo]: src/main/java/com/yitan/dailymart/springboot/starter/ddd/repository/Repository.java
+[carts]: ../../dailymart-cart-service/dailymart-cart-domain/src/main/java/com/yitan/dailymart/module/cart/domain/repository/ShoppingCartRepository.java
+[cartQuery]: ../../dailymart-cart-service/dailymart-cart-application/src/main/java/com/yitan/dailymart/module/cart/application/service/ShoppingCartQueryService.java
 [tracked]: src/main/java/com/yitan/dailymart/springboot/starter/ddd/repository/TrackedRepository.java
 [work]: src/main/java/com/yitan/dailymart/springboot/starter/ddd/manager/UnitOfWork.java
 [support]: src/main/java/com/yitan/dailymart/springboot/starter/ddd/manager/AggregateRepositorySupport.java

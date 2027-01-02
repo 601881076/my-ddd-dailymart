@@ -20,29 +20,27 @@
 
 package com.yitan.dailymart.module.product.application.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * 商品分类
  */
 @Data
-@Schema(description = "商品分类")
 public class ProductCategoryDTO {
 
-    @Schema(description = "分类名称")
+    /** 分类名称 */
     private String categoryName;
 
-    @Schema(description = "父级id")
+    /** 父级分类 ID */
     private Long parentId;
 
-    @Schema(description = "层级")
+    /** 层级 */
     private Integer level;
 
-    @Schema(description = "图标URL")
+    /** 图标 URL */
     private String iconUrl;
 
-    @Schema(description = "排序")
+    /** 排序 */
     private Integer displayOrder;
 
 }

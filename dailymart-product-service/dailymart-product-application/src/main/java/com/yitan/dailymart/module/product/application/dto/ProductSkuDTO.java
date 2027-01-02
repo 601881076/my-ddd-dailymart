@@ -20,42 +20,40 @@
 
 package com.yitan.dailymart.module.product.application.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
 
 /**
- * 商品 SKU 出参
+ * 商品 SKU 信息
  */
 @Data
-@Schema(description = "商品SKU出参")
 public class ProductSkuDTO {
 
-    @Schema(description = "商品Sku Id")
+    /** 商品 SKU ID */
     private Long id;
 
-    @Schema(description = "商品Spu Id")
+    /** 商品 SPU ID */
     private Long productId;
 
-    @Schema(description = "原始价格")
+    /** 原始价格 */
     private BigDecimal originPrice;
 
-    @Schema(description = "折扣价格")
+    /** 折扣价格 */
     private BigDecimal discountPrice;
 
-    @Schema(description = "剩余库存")
+    /** 剩余库存 */
     private Integer stockCount;
 
-    @Schema(description = "锁定库存")
+    /** 锁定库存 */
     private Integer lockStockCount;
 
-    @Schema(description = "销售数量")
+    /** 销售数量 */
     private Integer saleStockCount;
 
-    @Schema(description = "图片地址")
+    /** 图片地址 */
     private String picUrl;
 
-    @Schema(description = "Sku详情")
+    /** SKU 详情 */
     private String skuDetail;
 }
